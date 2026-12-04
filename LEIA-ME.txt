@@ -1,0 +1,23 @@
+SAVEPOINT — EDIÇÃO FRONT-END
+
+Esta edição funciona somente no navegador, sem servidor, API ou banco de dados externo.
+
+COMO ABRIR
+1. Extraia o arquivo ZIP para uma pasta.
+2. Abra o arquivo index.html com Chrome, Edge ou Firefox.
+3. Faça login ou crie uma conta local.
+
+CONTA DE DEMONSTRAÇÃO
+Usuário: demo
+Senha: 12345678
+
+DADOS E PRIVACIDADE
+- Os dados são armazenados no localStorage do navegador deste dispositivo.
+- Cada navegador/perfil mantém seus próprios dados.
+- Limpar os dados do site no navegador pode apagar a biblioteca.
+- Use Perfil > Exportar backup para salvar uma cópia JSON dos dados.
+- Esta versão não sincroniza entre dispositivos e não oferece rede social real entre pessoas diferentes: os recursos sociais funcionam apenas com contas locais no mesmo navegador.
+
+ARQUIVOS
+- index.html: aplicação completa (HTML, CSS e JavaScript).
+- LEIA-ME.txt: estas instruções.

@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%23d986ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>SavePoint — sua biblioteca gamer</title>
+<style>
+:root{
+  --bg:#0a0c12;--bg2:#11141d;--surface:rgba(255,255,255,.04);--surface2:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.09);--text:#f1f3f8;--muted:#8d96aa;
+  --accent:#7c5cff;--accent2:#a48cff;--ok:#3ccf91;--warn:#f5b93a;--danger:#ef5b52;--blue:#6fb3ff;--pink:#d986ff;
+  --radius:16px;--shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);min-height:100vh;
+  background:radial-gradient(1200px 600px at 10% -10%,rgba(124,92,255,.18),transparent 60%),
+             radial-gradient(900px 500px at 110% 0%,rgba(111,179,255,.12),transparent 60%),var(--bg);
+  background-attachment:fixed}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:22px;margin:0 0 6px}
+h3{margin:28px 0 12px;font-size:16px;letter-spacing:.01em;color:#dfe3ee}
+.sub{color:var(--muted);margin:0 0 22px}
+.meta{color:var(--muted);font-size:13px}
+b.danger-t{color:var(--danger)}
+header{position:sticky;top:0;z-index:20;background:rgba(10,12,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:12px 18px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px;margin-right:auto;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.brand i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:0;background:linear-gradient(135deg,var(--accent),var(--pink));font-style:normal;font-size:15px;flex-shrink:0;box-shadow:3px 3px 0 #000}
+.brand i svg{display:block}
+.brand span{color:var(--accent2)}
+.nav a{padding:8px 13px;border-radius:10px;color:var(--muted);font-weight:600;font-size:14px;text-decoration:none;transition:.2s}
+.nav a:hover{color:var(--text);background:var(--surface2)}
+.nav a.active{color:#fff;background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(217,134,255,.18));box-shadow:inset 0 0 0 1px rgba(164,140,255,.35)}
+main{max-width:1240px;margin:0 auto;padding:26px 18px 70px;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.game{display:flex;flex-direction:column;gap:11px;transition:transform .2s,border-color .2s}
+.game:hover{transform:translateY(-3px);border-color:rgba(164,140,255,.4)}
+.cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--surface2);display:block}
+.ph{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;letter-spacing:.04em;color:rgba(255,255,255,.88);
+  background:linear-gradient(135deg,hsl(var(--h) 65% 42%),hsl(var(--h) 70% 16%))}
+.thumb.ph{font-size:16px;width:64px;height:44px;aspect-ratio:auto;border-radius:8px;flex-shrink:0}
+.game h3{font-size:15px;margin:0;color:var(--text);line-height:1.3}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+.pill.playing{background:rgba(111,179,255,.14);color:var(--blue);border-color:rgba(111,179,255,.25)}
+.pill.completed{background:rgba(60,207,145,.14);color:var(--ok);border-color:rgba(60,207,145,.25)}
+.pill.platinum{background:rgba(245,185,58,.14);color:var(--warn);border-color:rgba(245,185,58,.25)}
+.pill.wishlist{background:rgba(217,134,255,.14);color:var(--pink);border-color:rgba(217,134,255,.25)}
+.pill.overdue{background:rgba(239,91,82,.14);color:var(--danger);border-color:rgba(239,91,82,.3)}
+.pill.star{color:#ffd166}
+button,.btn-link{cursor:pointer;border:0;border-radius:11px;padding:10px 16px;font-weight:600;font-size:14px;font-family:inherit;color:#fff;
+  background:linear-gradient(135deg,var(--accent),#9a6bff);box-shadow:0 6px 18px rgba(124,92,255,.25);transition:transform .15s,filter .2s}
+button:hover,.btn-link:hover{filter:brightness(1.1);transform:translateY(-1px)}
+button:active{transform:scale(.98)}
+button.ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border);box-shadow:none}
+button.danger{background:linear-gradient(135deg,#ef5b52,#c93b33);box-shadow:0 6px 18px rgba(239,91,82,.22)}
+button.link{background:none;color:var(--accent2);padding:0;box-shadow:none}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-link{text-decoration:none;display:inline-block}
+.btn-link.ghost{background:var(--surface2);border:1px solid var(--border);box-shadow:none}
+input,select{width:100%;background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--border);border-radius:11px;padding:11px 13px;font-size:14px;font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,92,255,.2)}
+select option{background:#161a24}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+.tabs{display:inline-flex;gap:4px;margin-bottom:18px;padding:4px;background:var(--surface);border:1px solid var(--border);border-radius:13px}
+.tabs button{background:transparent;color:var(--muted);border:0;box-shadow:none;padding:9px 16px}
+.tabs button.on{background:linear-gradient(135deg,var(--accent),#9a6bff);color:#fff;box-shadow:0 4px 14px rgba(124,92,255,.3)}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:26px;border-radius:20px;margin-bottom:22px;
+  background:linear-gradient(120deg,rgba(124,92,255,.28),rgba(217,134,255,.12) 60%,rgba(111,179,255,.08));border:1px solid rgba(164,140,255,.25);box-shadow:var(--shadow)}
+.hero .eyebrow{color:var(--accent2);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 6px}
+.hero p{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:6px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.kpi-v{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.kpi-l{color:var(--muted);font-size:13px;margin-top:2px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:4px}
+.donut-wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;position:relative;flex-shrink:0}
+.donut::after{content:"";position:absolute;inset:26px;border-radius:50%;background:#131720;border:1px solid var(--border)}
+.donut span{position:relative;z-index:1;font-size:24px;font-weight:800}
+.donut-txt{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.donut-txt small{color:var(--muted);font-size:11px}
+.legend{list-style:none;margin:0;padding:0;flex:1;min-width:160px}
+.legend li{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:14px}
+.legend i{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.legend em{margin-left:auto;font-style:normal;color:var(--muted)}
+.hscroll{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
+.hscroll::-webkit-scrollbar{height:6px}
+.hscroll::-webkit-scrollbar-thumb{background:var(--surface2);border-radius:6px}
+.mini-card{flex:0 0 150px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.mini-card .cover{aspect-ratio:3/4}
+.mini-card strong{font-size:13px;line-height:1.3}
+.mini-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--border);font-size:14px}
+.mini-row:last-child{border-bottom:0}
+.bar{height:10px;background:var(--surface2);border-radius:8px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--pink));border-radius:8px;transition:width .6s ease}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:24px}
+.stat .v{font-size:30px;font-weight:800}
+.stat .l{color:var(--muted);font-size:13px}
+.modal-bg{position:fixed;inset:0;background:rgba(3,4,8,.65);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;animation:fade .2s ease}
+.modal{background:#141823;border:1px solid var(--border);border-radius:20px;padding:24px;width:100%;max-width:480px;max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1b2030;border:1px solid rgba(164,140,255,.3);padding:12px 20px;border-radius:12px;z-index:60;max-width:90vw;box-shadow:var(--shadow);animation:fade .25s ease}
+.auth{max-width:400px;margin:56px auto;padding:30px}
+.auth h1{text-align:center}
+.empty{color:var(--muted);text-align:center;padding:44px 0}
+.list-item{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.list-item:last-child{border-bottom:0}
+.thumb{width:64px;height:44px;object-fit:cover;border-radius:8px;background:var(--surface2);flex-shrink:0}
+.hidden{display:none!important}
+.wrap{flex:1;min-width:0}
+.game-ctl{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:760px){
+  .two-col{grid-template-columns:1fr}
+  .brand{width:100%}
+  h1{font-size:24px}
+  .stats{grid-template-columns:1fr 1fr}
+}
+
+
+:root{
+  --bg:#0a0c12;--surface:rgba(255,255,255,.04);--surface2:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.09);--text:#f1f3f8;--muted:#8d96aa;
+  --accent:#7c5cff;--accent2:#a48cff;--ok:#3ccf91;--warn:#f5b93a;--danger:#ef5b52;--blue:#6fb3ff;--pink:#d986ff;
+}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-color:var(--bg);
+  background:
+    radial-gradient(1100px 600px at 0% -10%,rgba(124,92,255,.18),transparent 60%),
+    radial-gradient(900px 500px at 110% 0%,rgba(217,134,255,.10),transparent 60%),var(--bg);
+  background-attachment:fixed}
+h1,h2,.brand,.nav a,.pill,.tabs button{font-family:Inter,system-ui,sans-serif}
+header{background:rgba(10,12,18,.9);border-bottom:1px solid var(--border);box-shadow:none}
+header::after{display:none}
+.brand{font-size:20px;letter-spacing:-.02em;text-transform:none}
+.brand i{border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--pink));border:0;box-shadow:0 4px 14px rgba(124,92,255,.35)}
+.brand span{color:var(--accent2)}
+.nav a{border-radius:8px;font-size:14px;letter-spacing:0;text-transform:none}
+.nav a.active{background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(217,134,255,.18))!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(164,140,255,.35)}
+.card,.kpi,.panel{border-radius:14px;border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.35);background:var(--surface)}
+.game:hover{border-color:rgba(164,140,255,.4)}
+.hero{background:linear-gradient(120deg,rgba(124,92,255,.28),rgba(217,134,255,.12) 60%,rgba(111,179,255,.08));border:1px solid rgba(164,140,255,.25);border-left:1px solid rgba(164,140,255,.25)}
+button,.btn-link{border-radius:11px;border:0;box-shadow:0 6px 18px rgba(124,92,255,.25);background:linear-gradient(135deg,var(--accent),#9a6bff);color:#fff;
+  font-family:inherit;font-weight:600;text-transform:none;letter-spacing:0;font-size:14px}
+button:hover,.btn-link:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 6px 18px rgba(124,92,255,.25)}
+button:active,.btn-link:active{transform:none}
+button.ghost,.btn-link.ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border);box-shadow:none}
+button.danger{background:var(--danger);box-shadow:0 6px 18px rgba(239,91,82,.22)}
+button.link{background:none;border:0;box-shadow:none;color:var(--accent2);text-transform:none;letter-spacing:0}
+.tabs button{border-radius:9px;text-transform:none;font-size:14px;background:transparent;color:var(--muted);border:1px solid var(--border);box-shadow:none}
+.tabs button.on{background:linear-gradient(135deg,var(--accent),#9a6bff);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(124,92,255,.3)}
+input,select{border-radius:11px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text)}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,92,255,.2)}
+.pill{border-radius:999px;font-size:12px;letter-spacing:0}
+.bar i{background:linear-gradient(90deg,var(--accent),var(--pink));border-radius:8px}
+.kpi-v{font-size:28px}
+.modal{border-radius:16px;border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,.55);background:#141823}
+.modal-bg{background:rgba(3,4,8,.65)}
+.toast{background:#1b2030;border:1px solid rgba(164,140,255,.3);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);color:var(--text)}
+.auth h1{letter-spacing:0}
+
+
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(124,92,255,.035) 3px 4px)}
+main,header{position:relative;z-index:1}
+h1,h2,.kicker,.eyebrow,.nav a{font-family:'Outfit',system-ui,sans-serif}
+h2::before{content:"> ";color:var(--accent2)}
+h1{letter-spacing:-.01em}
+.brand span::after{content:"_";color:var(--accent2);animation:cur 1s steps(2) infinite}
+@keyframes cur{50%{opacity:0}}
+.nav a{letter-spacing:.02em}
+.nav a::before{content:"[";color:var(--muted)}
+.nav a::after{content:"]";color:var(--muted)}
+.nav a.active::before,.nav a.active::after{color:var(--accent2)}
+.pill{font-family:'Outfit',system-ui,sans-serif;text-transform:uppercase;font-size:11px}
+.kpi-l{font-family:'Outfit',system-ui,sans-serif;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+.card,.kpi,.panel{position:relative}
+.card::after,.panel::after{content:"";position:absolute;top:8px;right:10px;width:6px;height:6px;background:var(--accent2);box-shadow:-10px 0 0 var(--accent),-20px 0 0 var(--muted);opacity:.7}
+
+
+body{font-family:'DM Sans',system-ui,sans-serif;font-weight:400;font-size:16px;line-height:1.5}
+h1,h2,.brand,.kpi-v,.title,.hero .eyebrow,.kicker{font-family:'Outfit',system-ui,sans-serif;font-weight:600}
+h1{font-size:30px;letter-spacing:-.02em;line-height:1.15}
+h2{font-size:16px;font-weight:500;letter-spacing:-.005em;text-transform:none}
+h3,.game h3{font-family:'Outfit',sans-serif;font-weight:500}
+.brand{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.nav a{font-family:'Outfit',sans-serif;font-weight:500;font-size:14px;letter-spacing:0}
+.pill{font-family:'DM Sans',sans-serif;font-weight:500;font-size:12px;text-transform:none;letter-spacing:0}
+.kpi-l,.meta,.sub,.lead{font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:0;text-transform:none}
+.kpi-l{font-size:13px}
+.kpi-v{font-size:26px;font-weight:600}
+button,.btn-link{font-family:'DM Sans',sans-serif;font-weight:500;font-size:14px;letter-spacing:0}
+input,select{font-family:'DM Sans',sans-serif;font-weight:400}
+label{font-family:'DM Sans',sans-serif;font-weight:500;font-size:13px;text-transform:none;letter-spacing:0}
+.tabs button{font-family:'DM Sans',sans-serif;font-weight:500}
+.hero .eyebrow{font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.game h3{font-size:15px}
+
+
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes seg{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,24px) scale(.96)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-190%) scale(1.05)}}
+@keyframes aur1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(9%,7%) scale(1.15)}}
+@keyframes aur2{0%,100%{transform:translate(0,0)}50%{transform:translate(-11%,9%) scale(.9)}}
+@keyframes aur3{0%,100%{transform:translate(0,0)}50%{transform:translate(7%,-9%) scale(1.1)}}
+
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;filter:blur(72px);opacity:.5}
+.aurora i{position:absolute;border-radius:50%;display:block}
+.aurora i:nth-child(1){width:48vmax;height:48vmax;left:-14vmax;top:-16vmax;background:#7c5cff;animation:aur1 18s ease-in-out infinite}
+.aurora i:nth-child(2){width:42vmax;height:42vmax;right:-12vmax;top:8vh;background:#d986ff;opacity:.45;animation:aur2 22s ease-in-out infinite}
+.aurora i:nth-child(3){width:38vmax;height:38vmax;left:28vw;bottom:-20vmax;background:#6fb3ff;opacity:.3;animation:aur3 26s ease-in-out infinite}
+.glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(164,140,255,.16),transparent 62%);will-change:transform}
+header{transition:background .3s}
+main>*{animation:rise .7s cubic-bezier(.16,1,.3,1) both}
+.nav a{transition:background .25s,color .25s,transform .25s}
+.nav a:hover{transform:translateY(-1px)}
+button,.btn-link{transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,filter .25s,background .25s}
+button:hover,.btn-link:hover{transform:translateY(-2px)}
+button:active,.btn-link:active{transform:scale(.96)}
+.panel,.card,.kpi{transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .3s}
+.panel.game{will-change:transform;transform-style:preserve-3d}
+.panel.game::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.13) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s ease}
+.panel.game:hover::before{transform:translateX(120%)}
+.xp i.on{animation:seg .45s cubic-bezier(.34,1.56,.64,1) both}
+.xp i:nth-child(1){animation-delay:45ms}
+.xp i:nth-child(2){animation-delay:90ms}
+.xp i:nth-child(3){animation-delay:135ms}
+.xp i:nth-child(4){animation-delay:180ms}
+.xp i:nth-child(5){animation-delay:225ms}
+.xp i:nth-child(6){animation-delay:270ms}
+.xp i:nth-child(7){animation-delay:315ms}
+.xp i:nth-child(8){animation-delay:360ms}
+.xp i:nth-child(9){animation-delay:405ms}
+.xp i:nth-child(10){animation-delay:450ms}
+.sbar i,.bar i{transform-origin:left center;animation:grow .9s cubic-bezier(.16,1,.3,1) both}
+.legend li{transition:transform .2s}
+.legend li:hover{transform:translateX(4px)}
+.mrow{transition:background .25s,padding .25s}
+.mrow:hover{background:rgba(255,255,255,.03);border-radius:8px;padding-left:8px;padding-right:8px}
+.toast{animation:toastIn .5s cubic-bezier(.34,1.56,.64,1) both}
+.modal{animation:modalIn .4s cubic-bezier(.16,1,.3,1) both}
+.modal-bg{animation:fadeIn .25s ease both}
+.float{position:fixed;z-index:80;pointer-events:none;font-weight:600;font-size:15px;color:var(--accent2);
+  text-shadow:0 2px 14px rgba(164,140,255,.7);animation:floatUp .9s cubic-bezier(.16,1,.3,1) forwards;transform:translate(-50%,-50%)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .aurora,.glow{display:none}
+}
+
+
+.brand:hover span{animation:glitch .5s steps(2,end) 1}
+@keyframes glitch{0%{transform:translate(0);text-shadow:none}20%{transform:translate(-2px,1px);text-shadow:-2px 0 #d986ff,2px 0 #6fb3ff}40%{transform:translate(2px,-1px);text-shadow:2px 0 #d986ff,-2px 0 #6fb3ff}60%{transform:translate(-1px,0)}100%{transform:none;text-shadow:none}}
+.badge{transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-color .25s}
+.badge:hover{transform:translateY(-4px) rotate(-1deg);border-color:var(--accent2)}
+.kpi{transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .3s,box-shadow .3s}
+.kpi:hover{transform:translateY(-3px);border-color:rgba(164,140,255,.45)}
+.tip{font-family:ui-monospace,Consolas,'Courier New',monospace;font-size:13px;color:var(--muted);margin:14px 2px 0;animation:rise .6s .3s both}
+.foot{max-width:1200px;margin:0 auto;padding:0 18px 28px;font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:relative;z-index:1}
+kbd{font-family:ui-monospace,Consolas,'Courier New',monospace;font-size:11px;background:var(--surface2);border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--text)}
+.cheat main{animation:hueShift 1s linear infinite}
+@keyframes hueShift{to{filter:hue-rotate(360deg)}}
+.boot{position:fixed;inset:0;z-index:200;background:#07050f;color:var(--accent2);padding:12vh 8vw;display:flex;flex-direction:column;gap:8px;
+  font-family:ui-monospace,Consolas,'Courier New',monospace;font-size:15px;transition:opacity .5s ease}
+.boot.out{opacity:0;pointer-events:none}
+.boot div{animation:rise .25s ease both}
+.boot div:last-child::after{content:"_";animation:cur 1s steps(2) infinite}
+.palette{position:fixed;inset:0;background:rgba(3,4,10,.7);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding-top:14vh;z-index:90;animation:fadeIn .2s ease both}
+.pal-box{width:min(560px,92vw);background:#141823;border:1px solid rgba(164,140,255,.35);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;animation:modalIn .3s cubic-bezier(.16,1,.3,1) both}
+.pal-box input{border:0;border-bottom:1px solid var(--border);border-radius:0;padding:16px 18px;font-size:16px;background:transparent}
+#palList{list-style:none;margin:0;padding:6px;max-height:340px;overflow:auto}
+#palList li{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:9px;cursor:pointer;color:var(--muted);transition:background .15s,color .15s}
+#palList li.on{background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(217,134,255,.18));color:#fff}
+#palList code{font-family:ui-monospace,Consolas,'Courier New',monospace;font-size:12px;opacity:.7}
+#palList li.none{cursor:default;justify-content:center}
+.pal-foot{padding:10px 16px;font-size:12px;color:var(--muted);border-top:1px solid var(--border)}
+
+
+.micro{font-family:ui-monospace,Consolas,'Courier New',monospace;font-size:12px;color:var(--muted);opacity:.75;margin:10px 2px 0;letter-spacing:.02em;line-height:1.5}
+.micro::before{content:"> ";color:var(--accent2)}
+.empty .micro{display:block;margin-top:14px;text-align:center}
+.empty .micro::before{content:none}
+.page-micro{margin-top:40px;text-align:center;opacity:.55}
+.page-micro::before{content:"[ "}
+.page-micro::after{content:" ]";color:var(--accent2)}
+
+
+.card::after,.panel::after{display:none!important}
+body::before{display:none!important}
+.tip{margin:22px 2px 0}
+.kpis{margin:22px 0 8px}
+.hero{margin-bottom:6px}
+.two{gap:24px}
+
+
+:root{
+  --glow1:rgba(124,92,255,.18);--glow2:rgba(217,134,255,.10);--glow:rgba(164,140,255,.16);
+  --aur1:#7c5cff;--aur2:#d986ff;--aur3:#6fb3ff;
+  --btn:linear-gradient(135deg,#7c5cff,#9a6bff);
+  --nav-active:linear-gradient(135deg,rgba(124,92,255,.35),rgba(217,134,255,.18));
+  --nav-text:#fff;
+  --hero:linear-gradient(120deg,rgba(124,92,255,.28),rgba(217,134,255,.12) 60%,rgba(111,179,255,.08));
+  --bar:linear-gradient(90deg,#7c5cff,#d986ff);
+  --modal:#141823;--input:rgba(255,255,255,.05);--header:rgba(10,12,18,.9);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+body{background:radial-gradient(1100px 600px at 0% -10%,var(--glow1),transparent 60%),radial-gradient(900px 500px at 110% 0%,var(--glow2),transparent 60%),var(--bg);background-attachment:fixed}
+header{background:var(--header)}
+.nav a.active{background:var(--nav-active)!important;color:var(--nav-text)!important}
+button,.btn-link{background:var(--btn)}
+.tabs button.on{background:var(--btn)}
+.hero{background:var(--hero)}
+.bar i{background:var(--bar)}
+.aurora i:nth-child(1){background:var(--aur1)}
+.aurora i:nth-child(2){background:var(--aur2)}
+.aurora i:nth-child(3){background:var(--aur3)}
+.glow{background:radial-gradient(circle,var(--glow),transparent 62%)}
+.card,.kpi,.panel{box-shadow:var(--shadow)}
+input,select{background:var(--input)}
+select option{background:var(--surface);color:var(--text)}
+.modal,.pal-box{background:var(--modal)}
+.toast{background:var(--modal)}
+.toast::before{color:var(--accent2)}
+
+.theme-wrap.fixed{position:fixed;right:16px;bottom:16px;z-index:70}
+.theme-btn{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
+.theme-btn:hover{filter:none;transform:translateY(-1px)}
+.theme-menu{position:absolute;right:0;bottom:calc(100% + 10px);background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:6px;min-width:190px;z-index:71;backdrop-filter:blur(10px);background-color:var(--modal)}
+.theme-menu.hidden{display:none}
+.theme-menu button{display:flex;align-items:center;gap:10px;width:100%;background:transparent;color:var(--text);border:0;box-shadow:none;padding:10px 12px;border-radius:9px;text-align:left;font-weight:500;font-size:14px}
+.theme-menu button:hover{background:var(--surface2);transform:none;filter:none}
+.theme-menu button.on{background:var(--surface2);box-shadow:inset 3px 0 0 var(--accent2)}
+.sw{width:16px;height:16px;border-radius:50%;border:2px solid rgba(127,127,127,.35);flex-shrink:0;display:block}
+
+
+h1{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px;border-radius:6px}
+input:focus-visible,select:focus-visible{outline:none}
+.nav a{position:relative}
+.nav a.active::after{content:"";position:absolute;left:14px;right:14px;bottom:-9px;height:2px;border-radius:2px;background:var(--accent2)}
+.card,.kpi,.panel{border-radius:16px}
+.kpi{padding:18px 20px}
+.kpi-v{font-size:26px}
+.toast{border-radius:12px;font-size:15px}
+.toast::before{content:none}
+.modal{border-radius:16px;max-width:440px}
+.modal h2{font-size:18px}
+.skel{position:relative;overflow:hidden;background:var(--surface2);border-radius:16px;border:1px solid var(--border)}
+.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%);transform:translateX(-100%);animation:shimmer 1.4s infinite}
+.hero-skel{height:150px;margin-bottom:22px}
+@keyframes shimmer{to{transform:translateX(100%)}}
+@media (max-width:760px){
+  .links{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  .links a{white-space:nowrap}
+  h1{font-size:24px}
+  .kpis{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.skel::after{animation:none}}
+
+
+[data-mode="claro"] .donut::after{background:var(--surface)}
+[data-mode="claro"] .skel::after{background:linear-gradient(100deg,transparent 30%,rgba(124,92,255,.10) 50%,transparent 70%)}
+[data-mode="claro"] .mrow:hover{background:rgba(124,92,255,.06)}
+[data-mode="claro"] .toast{color:var(--text);box-shadow:0 12px 32px rgba(60,40,140,.18)}
+[data-mode="claro"] .modal{box-shadow:0 20px 60px rgba(60,40,140,.22)}
+[data-mode="claro"] .palette{background:rgba(244,241,255,.7)}
+[data-mode="claro"] .pal-box{box-shadow:0 20px 60px rgba(60,40,140,.22);border-color:#dcd6f2}
+[data-mode="claro"] #palList li{color:var(--muted)}
+[data-mode="claro"] #palList li:hover{background:var(--surface2);color:var(--text)}
+[data-mode="claro"] .pal-foot{color:var(--muted);border-color:var(--border)}
+[data-mode="claro"] .theme-menu{box-shadow:0 14px 36px rgba(60,40,140,.2)}
+[data-mode="claro"] .theme-btn{color:var(--text);background:var(--surface)}
+[data-mode="claro"] .float{text-shadow:0 2px 10px rgba(124,92,255,.35)}
+[data-mode="claro"] .card,[data-mode="claro"] .kpi,[data-mode="claro"] .panel{box-shadow:0 8px 24px rgba(60,40,140,.10)}
+
+
+:root{
+  --glow1:rgba(124,92,255,.18);--glow2:rgba(217,134,255,.10);--glow:rgba(164,140,255,.16);
+  --aur1:#7c5cff;--aur2:#d986ff;--aur3:#6fb3ff;
+  --btn:linear-gradient(135deg,#7c5cff,#9a6bff);
+  --nav-active:linear-gradient(135deg,rgba(124,92,255,.35),rgba(217,134,255,.18));
+  --hero:linear-gradient(120deg,rgba(124,92,255,.28),rgba(217,134,255,.12) 60%,rgba(111,179,255,.08));
+  --bar:linear-gradient(90deg,#7c5cff,#d986ff);
+  --accent:#7c5cff;--accent2:#a48cff;--pink:#d986ff;
+  --modal:#141823;--input:rgba(255,255,255,.05);--header:rgba(10,12,18,.9);--shadow:0 10px 30px rgba(0,0,0,.35);
+  --nav-text:#fff;
+}
+
+[data-accent="rosa"]{--accent:#ff4fa3;--accent2:#ff9ad5;--pink:#ff7ac8;--bg:#14060f;
+  --btn:linear-gradient(135deg,#ff4fa3,#ff7ac8);
+  --nav-active:linear-gradient(135deg,rgba(255,79,163,.35),rgba(255,154,213,.18));
+  --hero:linear-gradient(120deg,rgba(255,79,163,.28),rgba(255,154,213,.12) 60%,rgba(255,122,200,.08));
+  --bar:linear-gradient(90deg,#ff4fa3,#ff9ad5);
+  --glow1:rgba(255,79,163,.18);--glow2:rgba(255,154,213,.10);--glow:rgba(255,122,200,.16);
+  --aur1:#ff4fa3;--aur2:#ff9ad5;--aur3:#ffb3d9;}
+[data-accent="azul"]{--accent:#3b8cff;--accent2:#7fc4ff;--pink:#36d6ff;--bg:#050b18;
+  --btn:linear-gradient(135deg,#3b8cff,#36d6ff);
+  --nav-active:linear-gradient(135deg,rgba(59,140,255,.35),rgba(54,214,255,.18));
+  --hero:linear-gradient(120deg,rgba(59,140,255,.28),rgba(54,214,255,.12) 60%,rgba(127,196,255,.08));
+  --bar:linear-gradient(90deg,#3b8cff,#36d6ff);
+  --glow1:rgba(59,140,255,.18);--glow2:rgba(54,214,255,.10);--glow:rgba(127,196,255,.16);
+  --aur1:#3b8cff;--aur2:#36d6ff;--aur3:#7fc4ff;}
+
+[data-mode="claro"]{--bg:#f4f1ff;--surface:#ffffff;--surface2:#ece8fb;--border:#dcd6f2;--text:#1b1530;--muted:#6b6785;
+  --modal:#ffffff;--input:#ffffff;--header:rgba(255,255,255,.88);--shadow:0 8px 24px rgba(60,40,140,.12);--nav-text:#1b1530;}
+
+[data-mode="claro"][data-accent="roxo"]{--bg:#f4f1ff;--accent2:#6a3fe0;--pink:#c84bd0;
+  --btn:linear-gradient(135deg,#7c5cff,#a07bff);
+  --nav-active:linear-gradient(135deg,rgba(124,92,255,.16),rgba(217,134,255,.10));
+  --hero:linear-gradient(120deg,#ffffff,#efe9ff);--bar:linear-gradient(90deg,#7c5cff,#d986ff);
+  --glow1:rgba(124,92,255,.14);--glow2:rgba(217,134,255,.12);--glow:rgba(124,92,255,.10);
+  --aur1:#b9a6ff;--aur2:#f1b8ff;--aur3:#bfe0ff;}
+[data-mode="claro"][data-accent="rosa"]{--bg:#fff1f8;--accent:#ff4fa3;--accent2:#b8237a;--pink:#e0559a;
+  --btn:linear-gradient(135deg,#ff4fa3,#ff7ac8);
+  --nav-active:linear-gradient(135deg,rgba(255,79,163,.16),rgba(255,154,213,.10));
+  --hero:linear-gradient(120deg,#ffffff,#ffe6f3);--bar:linear-gradient(90deg,#ff4fa3,#ff9ad5);
+  --glow1:rgba(255,79,163,.14);--glow2:rgba(255,154,213,.12);--glow:rgba(255,79,163,.10);
+  --aur1:#ffb3d9;--aur2:#ffd1ea;--aur3:#ffc9e6;}
+[data-mode="claro"][data-accent="azul"]{--bg:#eef6ff;--accent:#3b8cff;--accent2:#1d63c9;--pink:#2aa8e0;
+  --btn:linear-gradient(135deg,#3b8cff,#36d6ff);
+  --nav-active:linear-gradient(135deg,rgba(59,140,255,.16),rgba(54,214,255,.10));
+  --hero:linear-gradient(120deg,#ffffff,#e6f3ff);--bar:linear-gradient(90deg,#3b8cff,#36d6ff);
+  --glow1:rgba(59,140,255,.14);--glow2:rgba(54,214,255,.12);--glow:rgba(59,140,255,.10);
+  --aur1:#a9cfff;--aur2:#b8e8ff;--aur3:#cfe6ff;}
+
+.tm-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:10px 10px 6px}
+.tm-row{display:flex;gap:6px;padding:0 4px 6px}
+.tm-row button{flex:1;justify-content:center;text-align:center}
+.tm-row button.on{box-shadow:inset 0 -2px 0 var(--accent2)}
+.theme-menu{min-width:220px}
+
+/* fundo */
+.aurora{display:none!important}
+body{background:
+  radial-gradient(ellipse at 50% -10%, var(--glow1), transparent 60%),
+  radial-gradient(ellipse at 50% 120%, var(--glow2), transparent 55%),
+  radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1.5px) 0 0 / 28px 28px,
+  var(--bg);
+  background-attachment:fixed}
+[data-mode="claro"] body{background:
+  radial-gradient(ellipse at 50% -10%, var(--glow1), transparent 60%),
+  radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent) 1px, transparent 1.5px) 0 0 / 28px 28px,
+  var(--bg);
+  background-attachment:fixed}
+
+.ic{display:inline-block;vertical-align:-3px;flex-shrink:0}
+button .ic,.btn .ic,.btn-link .ic{margin-right:7px}
+.nav a{display:inline-flex;align-items:center;gap:6px}
+.nav a .ic{opacity:.8}
+.empty .ic{display:block;margin:0 auto 12px;opacity:.5}
+.tm-row button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#palList li span{display:inline-flex;align-items:center;gap:10px}
+
+/* ===== responsividade mobile ===== */
+@media (max-width:760px){
+  header{position:fixed;left:0;right:0;bottom:0;top:auto;border-bottom:0;border-top:1px solid var(--border);box-shadow:0 -10px 30px rgba(0,0,0,.25);
+    padding-bottom:env(safe-area-inset-bottom,0px);background:var(--header)}
+  header::after{display:none}
+  .nav{padding:6px 6px;gap:0;flex-wrap:nowrap}
+  .brand{display:none}
+  .links{width:100%;display:grid;grid-template-columns:repeat(7,1fr);gap:0;overflow:visible}
+  .nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;min-width:0;font-size:9px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:10px}
+  .nav a::before,.nav a::after{content:none!important}
+  .nav a .ic{width:18px;height:18px;margin:0;opacity:1}
+  .nav a.active{box-shadow:none}
+  .nav a.active::after{left:50%;right:auto;transform:translateX(-50%);bottom:auto;top:-7px;width:18px}
+  main{padding:16px 12px calc(96px + env(safe-area-inset-bottom,0px))}
+  h1{font-size:22px}
+  h2{font-size:15px}
+  .hero{flex-direction:column;align-items:flex-start;padding:20px;gap:14px}
+  .hero .row{width:100%}
+  .hero .row>*{flex:1;text-align:center;justify-content:center}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:14px;gap:10px}
+  .kpi-v{font-size:20px}
+  .two{grid-template-columns:1fr;gap:14px}
+  .card,.kpi,.panel{border-radius:14px}
+  .panel{padding:14px}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .game{gap:8px}
+  .game h3,.gt{font-size:18px}
+  .hscroll .mini,.mini{flex:0 0 132px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex-shrink:0}
+  .row{gap:8px}
+  #libQ,#libSort,#libStatus,#sQ,#uQ{max-width:100%!important;flex:1 1 100%}
+  #libSort,#libStatus{flex:1 1 calc(50% - 4px)}
+  button,.btn,.btn-link{min-height:40px}
+  .mrow{flex-wrap:wrap;gap:8px}
+  .modal-bg{align-items:flex-end;padding:0}
+  .modal{max-width:100%;width:100%;border-radius:18px 18px 0 0;max-height:88vh;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px));max-width:92vw;text-align:center}
+  .theme-wrap.fixed{right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .palette{padding-top:6vh}
+  .pal-box{width:94vw}
+  .foot{display:none}
+  .tip{font-size:12px}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:380px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr}
+  .nav a{font-size:8px}
+  .nav a .ic{width:16px;height:16px}
+  .kpi-v{font-size:18px}
+}
+@media (hover:none){
+  .game:hover,.kpi:hover,.badge:hover,.nav a:hover{transform:none}
+}
+
+/* rodapé mobile: ícones, com o nome só na tela ativa */
+@media (max-width:760px){
+  .nav a .nl{display:none}
+  .nav a.active .nl{display:block;font-size:10px;font-weight:600;color:var(--nav-text);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nav a.active{flex-direction:column;gap:2px;padding:6px 4px}
+  .nav a.active::after{display:none}
+  .nav a{font-size:10px}
+}
+
+/* rodapé mobile: fundo sólido, espaçamento e botão de tema no topo */
+@media (max-width:760px){
+  header{background:var(--modal)!important;backdrop-filter:none;-webkit-backdrop-filter:none;
+    padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border);border-radius:18px 18px 0 0}
+  .nav{padding:0 6px;align-items:center}
+  .links{align-items:center;padding:0}
+  .nav a{min-height:48px;justify-content:center}
+  .nav a .ic{margin:0 auto}
+  .nav a.active .nl{margin-top:2px}
+  .theme-wrap.fixed{top:12px;bottom:auto;right:12px}
+  .theme-wrap.fixed .theme-menu{bottom:auto;top:calc(100% + 10px);right:0}
+  main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+}
+
+/* SavePoint front-end polish */
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
+button, a, input, select { -webkit-tap-highlight-color: transparent; }
+button:disabled { box-shadow: none; }
+.card, .kpi, .hero { backdrop-filter: blur(12px); }
+.game .row:last-child { margin-top: auto; }
+.foot { justify-content: center; text-align: center; }
+@media (max-width: 760px) {
+  main { padding-left: 14px; padding-right: 14px; }
+  .hero { padding: 20px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; }
+  .card { padding: 15px; }
+  .auth { margin: 28px auto; padding: 22px; }
+  .list-item { align-items: flex-start; }
+  .list-item button { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+</style>
+</head>
+<body>
+<header id="header" class="hidden">
+  <div class="nav">
+    <div class="brand"><i class="logo-mark"><svg viewBox="0 0 9 9" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true" style="image-rendering:pixelated"><rect x="8" y="0" width="1" height="1" fill="#e9e2ff"/><rect x="7" y="1" width="1" height="1" fill="#ffffff"/><rect x="6" y="2" width="1" height="1" fill="#ffffff"/><rect x="3" y="3" width="1" height="1" fill="#d986ff"/><rect x="5" y="3" width="1" height="1" fill="#e9e2ff"/><rect x="4" y="4" width="1" height="1" fill="#d986ff"/><rect x="3" y="5" width="1" height="1" fill="#7c5cff"/><rect x="5" y="5" width="1" height="1" fill="#d986ff"/><rect x="2" y="6" width="1" height="1" fill="#7c5cff"/><rect x="1" y="7" width="1" height="1" fill="#7c5cff"/><rect x="0" y="8" width="1" height="1" fill="#a48cff"/></svg></i>Save<span>Point</span></div>
+    <a href="#home" data-route="home"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="nl">Início</span></a>
+    <a href="#library" data-route="library"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg><span class="nl">Biblioteca</span></a>
+    <a href="#search" data-route="search"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><span class="nl">Buscar</span></a>
+    <a href="#loans" data-route="loans"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4"/><path d="M3 8h13"/><path d="M17 20l4-4-4-4"/><path d="M21 16H8"/></svg><span class="nl">Empréstimos</span></a>
+    <a href="#stats" data-route="stats"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg><span class="nl">Estatísticas</span></a>
+    <a href="#social" data-route="social"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.8.9 2.8 2.8 3 5.2"/></svg><span class="nl">Social</span></a>
+    <a href="#profile" data-route="profile"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.9-4 4-6 8-6s7.1 2 8 6"/></svg><span class="nl">Perfil</span></a>
+  </div>
+</header>
+<main id="main"></main>
+<footer class="foot">SAVEPOINT · EDIÇÃO FRONT-END · <kbd>/</kbd> ou <kbd>Ctrl</kbd>+<kbd>K</kbd> comandos · <kbd>1</kbd>–<kbd>7</kbd> telas</footer>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script>
+const ICONS = {'home':'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>','book':'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>','search':'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>','swap':'<path d="M7 4L3 8l4 4"/><path d="M3 8h13"/><path d="M17 20l4-4-4-4"/><path d="M21 16H8"/>','stats':'<path d="M5 20V12M12 20V5M19 20v-9"/>','users':'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.8.9 2.8 2.8 3 5.2"/>','user':'<circle cx="12" cy="8" r="4"/><path d="M4 21c.9-4 4-6 8-6s7.1 2 8 6"/>','plus':'<path d="M12 5v14M5 12h14"/>','heart':'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>','edit':'<path d="M4 20h4L19 9l-4-4L4 16z"/>','tag':'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.2"/>','trash':'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>','check':'<path d="M5 12.5l4.5 4.5L19 7"/>','user-plus':'<circle cx="10" cy="8" r="4"/><path d="M2 21c.8-3.6 3.5-5.5 8-5.5s7.2 1.9 8 5.5M19 8v6M16 11h6"/>','user-minus':'<circle cx="10" cy="8" r="4"/><path d="M2 21c.8-3.6 3.5-5.5 8-5.5s7.2 1.9 8 5.5M16 11h6"/>','compare':'<path d="M4 6h10M10 3l4 3-4 3M20 18H10M14 15l-4 3 4 3"/>','palette':'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/>','inbox':'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/>','logout':'<path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/>','server':'<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>','arrow':'<path d="M5 12h14M13 6l6 6-6 6"/>','sun':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>','moon':'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>','eye':'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
+function ic(name, size = 16) {
+  return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+}
+
+
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const STATUS = { backlog: 'Na fila', playing: 'Jogando', completed: 'Zerado', platinum: 'Platinado', wishlist: 'Desejo' };
+const ROUTES = ['home', 'library', 'search', 'loans', 'stats', 'social', 'profile'];
+function coverHtml(url, title, cls = 'cover') {
+  if (url) return `<img class="${cls}" src="${esc(url)}" alt="">`;
+  const t = String(title || '?');
+  const hue = [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 0);
+  const ini = t.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+  return `<div class="${cls} ph" style="--h:${hue}">${esc(ini)}</div>`;
+}
+const money = (v) => (typeof v === 'number' ? v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : esc(v));
+
+const state = {
+  token: localStorage.getItem('gl_token'),
+  demo: true,
+};
+let libCache = [];
+let libFilter = { tab: 'owned', status: 'all', q: '', sort: 'recent' };
+let loanAvailable = [];
+let searchQ = '';
+let searchResults = [];
+
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2800);
+}
+
+
+const CATALOG = [
+  { rawg_id: 1001, title: 'The Witcher 3: Wild Hunt', platforms: ['PC', 'PS4', 'Xbox One'], released: '2015-05-18' },
+  { rawg_id: 1002, title: 'Elden Ring', platforms: ['PC', 'PS5', 'Xbox Series S/X'], released: '2022-02-25' },
+  { rawg_id: 1003, title: 'Hollow Knight', platforms: ['PC', 'Switch'], released: '2017-02-24' },
+  { rawg_id: 1004, title: 'Stardew Valley', platforms: ['PC', 'Switch'], released: '2016-02-26' },
+  { rawg_id: 1005, title: 'Hades', platforms: ['PC', 'Switch'], released: '2020-09-17' },
+  { rawg_id: 1006, title: 'Grand Theft Auto V', platforms: ['PC', 'PS5', 'Xbox Series S/X'], released: '2013-09-17' },
+  { rawg_id: 1007, title: 'The Legend of Zelda: Breath of the Wild', platforms: ['Switch', 'Wii U'], released: '2017-03-03' },
+  { rawg_id: 1008, title: 'Celeste', platforms: ['PC', 'Switch'], released: '2018-01-25' },
+  { rawg_id: 1009, title: 'Persona 5 Royal', platforms: ['PC', 'PS4', 'PS5'], released: '2022-10-21' },
+  { rawg_id: 1010, title: 'Portal 2', platforms: ['PC', 'PS3', 'Xbox 360'], released: '2011-04-18' },
+  { rawg_id: 1011, title: 'Red Dead Redemption 2', platforms: ['PC', 'PS4', 'Xbox One'], released: '2018-10-26' },
+  { rawg_id: 1012, title: 'Cyberpunk 2077', platforms: ['PC', 'PS5', 'Xbox Series S/X'], released: '2020-12-10' },
+  { rawg_id: 1013, title: 'God of War', platforms: ['PC', 'PS4', 'PS5'], released: '2018-04-20' },
+  { rawg_id: 1014, title: 'Minecraft', platforms: ['PC', 'Switch', 'PS4', 'Xbox One'], released: '2011-11-18' },
+  { rawg_id: 1015, title: 'Dark Souls III', platforms: ['PC', 'PS4', 'Xbox One'], released: '2016-03-24' },
+  { rawg_id: 1016, title: 'Dead Cells', platforms: ['PC', 'Switch'], released: '2018-08-07' },
+  { rawg_id: 1017, title: 'Terraria', platforms: ['PC', 'Switch', 'PS4'], released: '2011-05-16' },
+  { rawg_id: 1018, title: 'Super Mario Odyssey', platforms: ['Switch'], released: '2017-10-27' },
+  { rawg_id: 1019, title: 'Metroid Dread', platforms: ['Switch'], released: '2021-10-08' },
+  { rawg_id: 1020, title: 'Halo Infinite', platforms: ['PC', 'Xbox Series S/X'], released: '2021-12-08' },
+  { rawg_id: 1021, title: 'Forza Horizon 5', platforms: ['PC', 'Xbox Series S/X'], released: '2021-11-09' },
+  { rawg_id: 1022, title: "Baldur's Gate 3", platforms: ['PC', 'PS5'], released: '2023-08-03' },
+  { rawg_id: 1023, title: 'Hogwarts Legacy', platforms: ['PC', 'PS5'], released: '2023-02-10' },
+  { rawg_id: 1024, title: 'Starfield', platforms: ['PC', 'Xbox Series S/X'], released: '2023-09-06' },
+  { rawg_id: 1025, title: 'Stray', platforms: ['PC', 'PS4', 'PS5'], released: '2022-07-19' },
+  { rawg_id: 1026, title: 'Undertale', platforms: ['PC', 'Switch'], released: '2015-09-15' },
+  { rawg_id: 1027, title: 'Ori and the Will of the Wisps', platforms: ['PC', 'Switch', 'Xbox One'], released: '2020-03-11' },
+  { rawg_id: 1028, title: 'Final Fantasy VII Remake', platforms: ['PC', 'PS4', 'PS5'], released: '2020-04-10' },
+  { rawg_id: 1029, title: 'Monster Hunter: World', platforms: ['PC', 'PS4', 'Xbox One'], released: '2018-08-09' },
+  { rawg_id: 1030, title: 'Fortnite', platforms: ['PC', 'PS4', 'Switch'], released: '2017-07-25' },
+  { rawg_id: 1031, title: 'League of Legends', platforms: ['PC'], released: '2009-10-27' },
+  { rawg_id: 1032, title: 'Among Us', platforms: ['PC', 'Switch'], released: '2018-06-15' },
+  { rawg_id: 1033, title: 'Overwatch 2', platforms: ['PC', 'PS5', 'Xbox Series S/X'], released: '2022-10-04' },
+  { rawg_id: 1034, title: 'Diablo IV', platforms: ['PC', 'PS5', 'Xbox Series S/X'], released: '2023-06-06' },
+  { rawg_id: 1035, title: 'Pokémon Scarlet', platforms: ['Switch'], released: '2022-11-18' },
+];
+
+const DEMO_KEY = 'gl_demo';
+const nowIso = () => new Date().toISOString();
+const today = () => new Date().toISOString().slice(0, 10);
+const sumHours = (games) => Number(games.reduce((s, g) => s + Number(g.play_time_hours || 0), 0).toFixed(1));
+
+function seedDb() {
+  const g = (i, status, extra = {}) => ({
+    rawg_id: CATALOG[i].rawg_id, title: CATALOG[i].title, cover_url: null, status,
+    rating: 0, play_time_hours: 0, owned_platform: null, updated_at: nowIso(), ...extra,
+  });
+  return {
+    users: [
+      { id: 'u1', username: 'demo', email: 'demo@gamerlife.local', password: '12345678', created_at: nowIso() },
+      { id: 'u2', username: 'amigo', email: 'amigo@gamerlife.local', password: '12345678', created_at: nowIso() },
+    ],
+    library: {
+      u1: [g(0, 'playing', { rating: 9, play_time_hours: 120, owned_platform: 'PC' }), g(1, 'backlog'), g(2, 'completed', { rating: 10, play_time_hours: 35 }), g(3, 'wishlist'), g(6, 'platinum', { rating: 10, play_time_hours: 80 }), g(5, 'backlog')],
+      u2: [g(0, 'completed', { rating: 8, play_time_hours: 150 }), g(2, 'backlog'), g(4, 'completed', { rating: 9 }), g(7, 'playing')],
+    },
+    loans: { u1: [{ id: 'l1', rawg_id: CATALOG[2].rawg_id, title: CATALOG[2].title, cover_url: null, borrower_name: 'Lucas', loan_date: '2026-11-20', due_date: '2026-12-01', returned_at: null }], u2: [] },
+    follows: { u1: ['u2'], u2: [] },
+  };
+}
+
+function dbRead() {
+  const raw = localStorage.getItem(DEMO_KEY);
+  if (raw) return JSON.parse(raw);
+  const db = seedDb();
+  localStorage.setItem(DEMO_KEY, JSON.stringify(db));
+  return db;
+}
+const dbWrite = (db) => localStorage.setItem(DEMO_KEY, JSON.stringify(db));
+const pick = (o, keys) => Object.fromEntries(keys.filter((k) => k in o).map((k) => [k, o[k]]));
+
+function localApi(method, path, body = {}) {
+  const url = new URL(path, 'http://local');
+  const p = url.pathname;
+  const q = url.searchParams;
+  const db = dbRead();
+  const fail = (msg, status = 400) => { const e = new Error(msg); e.status = status; throw e; };
+  const me = () => {
+    const u = db.users.find((x) => x.id === state.token);
+    if (!u) fail('Sessão expirada. Entre novamente.', 401);
+    return u;
+  };
+  const findUser = (name) => {
+    const t = db.users.find((u) => u.username.toLowerCase() === name.toLowerCase());
+    if (!t) fail('Usuário não encontrado.', 404);
+    return t;
+  };
+
+  
+  if (method === 'POST' && p === '/auth/register') {
+    const username = (body.username || '').trim();
+    const email = (body.email || '').trim().toLowerCase();
+    const password = body.password || '';
+    if (username.length < 3) fail('Usuário precisa ter ao menos 3 caracteres.', 422);
+    if (!/^[\w.-]+$/.test(username)) fail('Usuário aceita só letras, números, ponto, traço e underline.', 422);
+    if (!email.includes('@')) fail('E-mail inválido.', 422);
+    if (password.length < 8) fail('A senha precisa ter 8 caracteres ou mais.', 422);
+    if (db.users.some((u) => u.username.toLowerCase() === username.toLowerCase())) fail('Nome de usuário já cadastrado.', 409);
+    if (db.users.some((u) => u.email === email)) fail('E-mail já cadastrado.', 409);
+    const user = { id: 'u' + Date.now().toString(36), username, email, password, created_at: nowIso() };
+    db.users.push(user);
+    db.library[user.id] = []; db.loans[user.id] = []; db.follows[user.id] = [];
+    dbWrite(db);
+    return { access_token: user.id, token_type: 'bearer', user: { id: user.id, username, email } };
+  }
+  if (method === 'POST' && p === '/auth/login') {
+    const key = (body.username || '').trim().toLowerCase();
+    const u = db.users.find((x) => (x.username.toLowerCase() === key || x.email === key) && x.password === (body.password || ''));
+    if (!u) fail('Usuário ou senha incorretos.', 401);
+    return { access_token: u.id, token_type: 'bearer', user: { id: u.id, username: u.username, email: u.email } };
+  }
+  if (method === 'GET' && p === '/auth/me') {
+    const u = me();
+    return { username: u.username, email: u.email, created_at: u.created_at };
+  }
+
+  
+  if (method === 'GET' && p === '/games/search') {
+    const term = (q.get('q') || '').trim().toLowerCase();
+    if (term.length < 2) fail('A pesquisa precisa ter ao menos 2 caracteres.', 422);
+    return CATALOG.filter((g) => g.title.toLowerCase().includes(term))
+      .map((g) => ({ rawg_id: g.rawg_id, title: g.title, cover_url: null, platforms: g.platforms, released: g.released }));
+  }
+
+  
+  if (p === '/library' && method === 'GET') {
+    const st = q.get('status');
+    return db.library[me().id].filter((g) => !st || g.status === st);
+  }
+  if (p === '/library' && method === 'POST') {
+    const u = me();
+    const rid = Number(body.rawg_id);
+    const cat = CATALOG.find((c) => c.rawg_id === rid);
+    if (!cat) fail('Jogo não encontrado.', 404);
+    if (db.library[u.id].some((g) => g.rawg_id === rid)) fail('Este jogo já está na sua biblioteca.', 409);
+    const game = { rawg_id: rid, title: cat.title, cover_url: null, status: body.status || 'backlog', rating: 0, play_time_hours: 0, owned_platform: body.owned_platform || null, updated_at: nowIso() };
+    db.library[u.id].unshift(game);
+    dbWrite(db);
+    return game;
+  }
+  const libItem = p.match(/^\/library\/(\d+)$/);
+  if (libItem && method === 'PATCH') {
+    const u = me();
+    const g = db.library[u.id].find((x) => x.rawg_id === Number(libItem[1]));
+    if (!g) fail('Jogo não está na sua biblioteca.', 404);
+    Object.assign(g, pick(body, ['status', 'rating', 'play_time_hours', 'owned_platform']), { updated_at: nowIso() });
+    dbWrite(db);
+    return g;
+  }
+  if (libItem && method === 'DELETE') {
+    const u = me();
+    db.library[u.id] = db.library[u.id].filter((x) => x.rawg_id !== Number(libItem[1]));
+    dbWrite(db);
+    return null;
+  }
+
+  
+  if (p === '/loans' && method === 'GET') {
+    const u = me();
+    const onlyActive = q.get('active') === 'true';
+    return db.loans[u.id]
+      .filter((l) => !onlyActive || !l.returned_at)
+      .map((l) => ({ ...l, overdue: !!(l.due_date && !l.returned_at && l.due_date < today()) }));
+  }
+  if (p === '/loans' && method === 'POST') {
+    const u = me();
+    const rid = Number(body.rawg_id);
+    const g = db.library[u.id].find((x) => x.rawg_id === rid);
+    if (!g) fail('Só é possível emprestar um jogo da sua biblioteca.', 422);
+    if (db.loans[u.id].some((l) => l.rawg_id === rid && !l.returned_at)) fail('Este jogo já está emprestado.', 409);
+    if (body.due_date && body.due_date < today()) fail('A data de devolução não pode estar no passado.', 422);
+    const loan = { id: 'l' + Date.now().toString(36), rawg_id: rid, title: g.title, cover_url: g.cover_url, borrower_name: (body.borrower_name || '').trim() || 'Sem nome', loan_date: today(), due_date: body.due_date || null, returned_at: null };
+    db.loans[u.id].unshift(loan);
+    dbWrite(db);
+    return { ...loan, overdue: false };
+  }
+  const ret = p.match(/^\/loans\/([^/]+)\/return$/);
+  if (ret && method === 'POST') {
+    const u = me();
+    const loan = db.loans[u.id].find((l) => l.id === ret[1]);
+    if (!loan) fail('Empréstimo não encontrado.', 404);
+    if (loan.returned_at) fail('Este empréstimo já foi devolvido.', 409);
+    loan.returned_at = today();
+    dbWrite(db);
+    return { ...loan, overdue: false };
+  }
+
+  
+  if (p === '/stats') {
+    const u = me();
+    const games = db.library[u.id];
+    const active = db.loans[u.id].filter((l) => !l.returned_at);
+    const by = {};
+    games.forEach((g) => { by[g.status] = (by[g.status] || 0) + 1; });
+    const rated = games.filter((g) => g.rating > 0);
+    return {
+      total_games: games.length,
+      by_status: by,
+      total_hours: sumHours(games),
+      average_rating: rated.length ? Number((rated.reduce((s, g) => s + g.rating, 0) / rated.length).toFixed(1)) : null,
+      active_loans: active.length,
+      overdue_loans: active.filter((l) => l.due_date && l.due_date < today()).length,
+    };
+  }
+
+  
+  if (p === '/feed') {
+    const u = me();
+    const out = [];
+    (db.follows[u.id] || []).forEach((uid) => {
+      const other = db.users.find((x) => x.id === uid);
+      (db.library[uid] || []).forEach((g) => out.push({ username: other.username, title: g.title, cover_url: g.cover_url, status: g.status, rating: g.rating, updated_at: g.updated_at }));
+    });
+    return out.sort((a, b) => String(b.updated_at).localeCompare(String(a.updated_at))).slice(0, 30);
+  }
+  if (p === '/users/search') {
+    const u = me();
+    const term = (q.get('q') || '').trim().toLowerCase();
+    if (term.length < 2) fail('Informe ao menos 2 caracteres.', 422);
+    return db.users.filter((x) => x.id !== u.id && x.username.toLowerCase().includes(term))
+      .map((x) => ({ username: x.username, is_following: (db.follows[u.id] || []).includes(x.id) }));
+  }
+  const userPage = p.match(/^\/users\/([^/]+)$/);
+  if (userPage && method === 'GET') {
+    const u = me();
+    const t = findUser(decodeURIComponent(userPage[1]));
+    const games = db.library[t.id];
+    const rated = games.filter((g) => g.rating > 0);
+    const by = {};
+    games.forEach((g) => { by[g.status] = (by[g.status] || 0) + 1; });
+    return {
+      username: t.username,
+      is_me: t.id === u.id,
+      total_games: games.length,
+      total_hours: sumHours(games),
+      average_rating: rated.length ? Number((rated.reduce((s, g) => s + g.rating, 0) / rated.length).toFixed(1)) : null,
+      by_status: by,
+      top_rated: [...rated].sort((a, b) => b.rating - a.rating).slice(0, 5).map((g) => ({ rawg_id: g.rawg_id, title: g.title, cover_url: g.cover_url, rating: g.rating })),
+      followers: db.users.filter((x) => (db.follows[x.id] || []).includes(t.id)).length,
+      following: (db.follows[t.id] || []).length,
+      is_following: (db.follows[u.id] || []).includes(t.id),
+    };
+  }
+  const follow = p.match(/^\/follow\/([^/]+)$/);
+  if (follow && (method === 'POST' || method === 'DELETE')) {
+    const u = me();
+    const t = findUser(decodeURIComponent(follow[1]));
+    if (t.id === u.id) fail('Você não pode seguir a si mesmo.', 422);
+    const list = db.follows[u.id] || (db.follows[u.id] = []);
+    if (method === 'POST' && !list.includes(t.id)) list.push(t.id);
+    if (method === 'DELETE') db.follows[u.id] = list.filter((x) => x !== t.id);
+    dbWrite(db);
+    return null;
+  }
+  const compare = p.match(/^\/compare\/([^/]+)$/);
+  if (compare && method === 'GET') {
+    const u = me();
+    const t = findUser(decodeURIComponent(compare[1]));
+    const mine = new Map(db.library[u.id].map((g) => [g.rawg_id, g]));
+    const theirs = new Map(db.library[t.id].map((g) => [g.rawg_id, g]));
+    const common = [...mine.keys()].filter((id) => theirs.has(id)).map((id) => ({
+      rawg_id: id, title: theirs.get(id).title, my_rating: mine.get(id).rating, their_rating: theirs.get(id).rating,
+    }));
+    const only = [...theirs.values()].filter((g) => !mine.has(g.rawg_id)).map((g) => ({ rawg_id: g.rawg_id, title: g.title, status: g.status }));
+    return { common_count: common.length, common: common.slice(0, 20), only_theirs: only.slice(0, 10), their_total: theirs.size };
+  }
+
+  
+  if (p === '/prices') fail('Preços indisponíveis no momento.', 503);
+  fail('Recurso indisponível.', 404);
+}
+
+async function api(path, { method = 'GET', body } = {}) {
+  // Edição exclusivamente front-end: todos os dados são processados no navegador.
+  return localApi(method, path, body);
+}
+
+function setSession(token) {
+  state.token = token;
+  localStorage.setItem('gl_token', token);
+}
+
+function logout(silent) {
+  state.token = null;
+  localStorage.removeItem('gl_token');
+  location.hash = '';
+  render();
+  if (!silent) toast('Você saiu.');
+}
+
+
+function openModal(html, onMount) {
+  $('#modal-root').innerHTML = `<div class="modal-bg" id="mbg"><div class="modal">${html}</div></div>`;
+  $('#mbg').addEventListener('click', (e) => { if (e.target.id === 'mbg') closeModal(); });
+  if (onMount) onMount($('#mbg'));
+}
+function closeModal() { $('#modal-root').innerHTML = ''; }
+
+
+function currentRoute() {
+  const r = location.hash.replace('#', '');
+  return ROUTES.includes(r) ? r : 'home';
+}
+
+async function render() {
+  const header = $('#header');
+  const main = $('#main');
+  const banner = '';
+  if (!state.token) {
+    header.classList.add('hidden');
+    renderAuth(main);
+    main.insertAdjacentHTML('afterbegin', banner);
+    return;
+  }
+  header.classList.remove('hidden');
+  const route = currentRoute();
+  document.querySelectorAll('.nav a').forEach((a) => a.classList.toggle('active', a.dataset.route === route));
+  const views = { home: viewHome, library: viewLibrary, search: viewSearch, loans: viewLoans, stats: viewStats, social: viewSocial, profile: viewProfile };
+  main.innerHTML = skeletonFor(route);
+  try {
+    await views[route](main);
+    afterRender(main);
+    main.insertAdjacentHTML('afterbegin', banner);
+  } catch (e) {
+    main.innerHTML = `<div class="card empty">${esc(e.message)}</div>`;
+  }
+}
+window.addEventListener('hashchange', render);
+
+
+function renderAuth(main) {
+  let mode = 'login';
+  const draw = () => {
+    main.innerHTML = `
+      <div class="auth card">
+        <div class="brand" style="justify-content:center;font-size:28px;margin:0 0 6px"><i class="logo-mark"><svg viewBox="0 0 9 9" width="34" height="34" shape-rendering="crispEdges" aria-hidden="true" style="image-rendering:pixelated"><rect x="8" y="0" width="1" height="1" fill="#e9e2ff"/><rect x="7" y="1" width="1" height="1" fill="#ffffff"/><rect x="6" y="2" width="1" height="1" fill="#ffffff"/><rect x="3" y="3" width="1" height="1" fill="#d986ff"/><rect x="5" y="3" width="1" height="1" fill="#e9e2ff"/><rect x="4" y="4" width="1" height="1" fill="#d986ff"/><rect x="3" y="5" width="1" height="1" fill="#7c5cff"/><rect x="5" y="5" width="1" height="1" fill="#d986ff"/><rect x="2" y="6" width="1" height="1" fill="#7c5cff"/><rect x="1" y="7" width="1" height="1" fill="#7c5cff"/><rect x="0" y="8" width="1" height="1" fill="#a48cff"/></svg></i>Save<span>Point</span></div>
+        <p class="sub" style="text-align:center">Seu save point da vida gamer</p>
+        <form id="authForm">
+          <label>${mode === 'login' ? 'Usuário ou e-mail' : 'Usuário'}</label>
+          <input name="username" required autocomplete="username">
+          ${mode === 'register' ? '<label>E-mail</label><input name="email" type="email" required>' : ''}
+          <label>Senha</label>
+          <input name="password" type="password" required minlength="8" autocomplete="current-password">
+          <button type="submit" style="width:100%;margin-top:18px">${mode === 'login' ? 'Entrar' : 'Criar conta'}</button>
+        </form>
+        <p style="text-align:center;margin-top:16px"><button class="link" id="toggleMode" type="button">${mode === 'login' ? 'Não tem conta? Cadastre-se' : 'Já tem conta? Entrar'}</button></p>
+      </div>`;
+    $('#toggleMode').onclick = () => { mode = mode === 'login' ? 'register' : 'login'; draw(); };
+    $('#authForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const f = Object.fromEntries(new FormData(e.target));
+      try {
+        if (mode === 'login') {
+          const d = await api('/auth/login', { method: 'POST', body: { username: f.username.trim(), password: f.password } });
+          setSession(d.access_token);
+          toast('Bem-vindo!');
+          location.hash = '#home';
+          render();
+        } else {
+          const d = await api('/auth/register', { method: 'POST', body: { username: f.username.trim(), email: f.email.trim(), password: f.password } });
+          if (d.access_token) {
+            setSession(d.access_token);
+            toast('Conta criada!');
+            location.hash = '#home';
+            render();
+          } else {
+            toast(d.message || 'Conta criada. Confirme o e-mail para entrar.');
+            mode = 'login';
+            draw();
+          }
+        }
+      } catch (err) {
+        toast(err.message);
+      }
+    };
+  };
+  draw();
+}
+
+
+
+const STATUS_COLORS = { backlog: '#8d96aa', playing: '#6fb3ff', completed: '#3ccf91', platinum: '#f5b93a', wishlist: '#d986ff' };
+
+function miniCard(g) {
+  return `<div class="mini-card">${coverHtml(g.cover_url, g.title)}<strong>${esc(g.title)}</strong><span class="meta">${esc(STATUS[g.status] || '')}</span></div>`;
+}
+
+async function viewHome(main) {
+  const [me, stats, games, loans, feed] = await Promise.all([
+    api('/auth/me'), api('/stats'), api('/library'), api('/loans?active=true'), api('/feed'),
+  ]);
+  const by = stats.by_status || {};
+  const total = Object.values(by).reduce((a, b) => a + b, 0);
+  let acc = 0;
+  const stops = Object.keys(STATUS_COLORS).filter((k) => by[k]).map((k) => {
+    const from = acc;
+    acc += (by[k] / (total || 1)) * 100;
+    return `${STATUS_COLORS[k]} ${from}% ${acc}%`;
+  });
+  const donut = stops.length ? `conic-gradient(${stops.join(',')})` : 'conic-gradient(#2a3040 0 100%)';
+  const legend = Object.keys(STATUS_COLORS).map((k) =>
+    `<li><i style="background:${STATUS_COLORS[k]}"></i>${esc(STATUS[k])}<em>${by[k] || 0}</em></li>`).join('');
+  const playing = games.filter((g) => g.status === 'playing').slice(0, 5);
+  const recent = [...games].sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || ''))).slice(0, 10);
+
+  main.innerHTML = `
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Olá, ${esc(me.username)}</p>
+        <h1>Seu save point</h1>
+        <p class="sub" style="margin:0">Biblioteca, lista de desejos, empréstimos e a galera, num lugar só.</p>
+      </div>
+      <div class="row">
+        <a class="btn-link" href="#search">+ ${ic('plus')}Adicionar jogo</a>
+        <a class="btn-link ghost" href="#loans"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4"/><path d="M3 8h13"/><path d="M17 20l4-4-4-4"/><path d="M21 16H8"/></svg>Empréstimos</a>
+      </div>
+    </section>
+
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-v" data-count="${stats.total_games}">${stats.total_games}</div><div class="kpi-l">Jogos</div></div>
+      <div class="kpi"><div class="kpi-v" data-count="${stats.total_hours}">${stats.total_hours}</div><div class="kpi-l">Horas jogadas</div></div>
+      <div class="kpi"><div class="kpi-v" data-count="${stats.average_rating ?? '–'}">${stats.average_rating ?? '–'}</div><div class="kpi-l">Nota média</div></div>
+      <div class="kpi"><div class="kpi-v" data-count="${by.wishlist || 0}">${by.wishlist || 0}</div><div class="kpi-l">Nos desejos</div></div>
+      <div class="kpi"><div class="kpi-v" data-count="${stats.active_loans}">${stats.active_loans}</div><div class="kpi-l">Emprestados</div></div>
+      <div class="kpi"><div class="kpi-v" data-count="${stats.overdue_loans}" style="${stats.overdue_loans ? 'color:var(--danger)' : ''}">${stats.overdue_loans}</div><div class="kpi-l">Atrasados</div></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3 style="margin-top:0">Status da biblioteca</h3>
+        <div class="donut-wrap">
+          <div class="donut" style="background:${donut}"><div class="donut-txt"><span>${total}</span><small>jogos</small></div></div>
+          <ul class="legend">${legend}</ul>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Jogando agora</h3>
+        ${playing.length ? playing.map((g) => `<div class="mini-row"><span>${esc(g.title)}</span><span class="meta">${g.play_time_hours ? g.play_time_hours + ' h' : ''}</span></div>`).join('')
+          : '<p class="meta">Nenhum jogo em andamento.</p>'}
+      </div>
+    </div>
+
+    <h3>Adicionados recentemente</h3>
+    ${recent.length ? `<div class="hscroll">${recent.map(miniCard).join('')}</div>` : '<div class="card empty">Sua biblioteca está vazia. Use a aba Buscar.</div>'}
+
+    <div class="two-col">
+      <div class="card">
+        <h3 style="margin-top:0">Empréstimos em aberto</h3>
+        ${loans.length ? loans.map((l) => `<div class="mini-row"><span>${esc(l.title)}</span><span class="meta">${esc(l.borrower_name)}${l.overdue ? ' · <b class="danger-t">atrasado</b>' : ''}</span></div>`).join('')
+          : '<p class="meta">Nenhum jogo emprestado.</p>'}
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Atividade dos amigos</h3>
+        ${feed.length ? feed.slice(0, 5).map((f) => `<div class="mini-row"><span><b>${esc(f.username)}</b> · ${esc(f.title)}</span><span class="meta">${esc(STATUS[f.status] || f.status)}</span></div>`).join('')
+          : '<p class="meta">Siga alguém na aba Social para ver a atividade.</p>'}
+      </div>
+    </div>`;
+}
+
+
+async function viewLibrary(main) {
+  libCache = await api('/library');
+  main.innerHTML = '<h1>Minha biblioteca</h1><div id="libBody"></div>';
+  drawLibrary();
+}
+
+function drawLibrary() {
+  const owned = libCache.filter((g) => g.status !== 'wishlist');
+  const wish = libCache.filter((g) => g.status === 'wishlist');
+  $('#libBody').innerHTML = `
+    <p class="sub">${owned.length} jogos · ${wish.length} nos desejos</p>
+    <div class="tabs">
+      <button data-tab="owned" class="${libFilter.tab === 'owned' ? 'on' : ''}">Tenho (${owned.length})</button>
+      <button data-tab="wishlist" class="${libFilter.tab === 'wishlist' ? 'on' : ''}">Desejos (${wish.length})</button>
+    </div>
+    <div class="row" style="margin-bottom:16px">
+      <input id="libQ" placeholder="Filtrar por título" value="${esc(libFilter.q)}" style="max-width:260px">
+      <select id="libSort" style="max-width:190px">
+        <option value="recent" ${libFilter.sort === 'recent' ? 'selected' : ''}>Mais recentes</option>
+        <option value="title" ${libFilter.sort === 'title' ? 'selected' : ''}>Título (A-Z)</option>
+        <option value="rating" ${libFilter.sort === 'rating' ? 'selected' : ''}>Maior nota</option>
+        <option value="hours" ${libFilter.sort === 'hours' ? 'selected' : ''}>Mais horas</option>
+      </select>
+      ${libFilter.tab === 'owned' ? `
+        <select id="libStatus" style="max-width:200px">
+          <option value="all">Todos os status</option>
+          ${['backlog', 'playing', 'completed', 'platinum'].map((s) => `<option value="${s}" ${libFilter.status === s ? 'selected' : ''}>${STATUS[s]}</option>`).join('')}
+        </select>` : ''}
+    </div>
+    <div class="grid" id="libGrid"></div>`;
+  document.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => { libFilter.tab = b.dataset.tab; drawLibrary(); });
+  $('#libQ').oninput = (e) => { libFilter.q = e.target.value; drawLibGrid(); };
+  $('#libSort').onchange = (e) => { libFilter.sort = e.target.value; drawLibGrid(); };
+  if ($('#libStatus')) $('#libStatus').onchange = (e) => { libFilter.status = e.target.value; drawLibGrid(); };
+  drawLibGrid();
+}
+
+function drawLibGrid() {
+  const base = libCache.filter((g) => (libFilter.tab === 'wishlist' ? g.status === 'wishlist' : g.status !== 'wishlist'));
+  const list = base.filter((g) =>
+    (libFilter.tab === 'wishlist' || libFilter.status === 'all' || g.status === libFilter.status) &&
+    (!libFilter.q || g.title.toLowerCase().includes(libFilter.q.toLowerCase()))
+  );
+  const sorters = {
+    recent: () => 0,
+    title: (a, b) => a.title.localeCompare(b.title),
+    rating: (a, b) => b.rating - a.rating,
+    hours: (a, b) => b.play_time_hours - a.play_time_hours,
+  };
+  list.sort(sorters[libFilter.sort] || sorters.recent);
+  $('#libGrid').innerHTML = list.length
+    ? list.map(gameCard).join('')
+    : '<div class="card empty" style="grid-column:1/-1">Nada aqui ainda. Use a aba Buscar para adicionar jogos.</div>';
+}
+
+function gameCard(g) {
+  return `
+    <div class="card game">
+      ${coverHtml(g.cover_url, g.title)}
+      <h3>${esc(g.title)}</h3>
+      <div class="row">
+        <span class="pill ${esc(g.status)}">${esc(STATUS[g.status] || g.status)}</span>
+        ${g.rating ? `<span class="pill">★ ${g.rating}/10</span>` : ''}
+        ${g.play_time_hours ? `<span class="pill">${g.play_time_hours} h</span>` : ''}
+      </div>
+      ${g.owned_platform ? `<div class="meta">${esc(g.owned_platform)}</div>` : ''}
+      <div class="row">
+        ${g.status === 'wishlist'
+          ? `<button data-act="markOwned" data-id="${g.rawg_id}">${ic('check')}Já tenho</button>`
+          : `<button class="ghost" data-act="edit" data-id="${g.rawg_id}">${ic('edit')}Editar</button>`}
+        <button class="ghost" data-act="prices" data-title="${esc(g.title)}">${ic('tag')}Preços</button>
+        <button class="danger" data-act="remove" data-id="${g.rawg_id}">Remover</button>
+      </div>
+    </div>`;
+}
+
+function openEdit(g) {
+  openModal(`
+    <h2 style="margin-top:0">${esc(g.title)}</h2>
+    <label>Status</label>
+    <select id="eStatus">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${g.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+    <label>Nota (0 a 10)</label>
+    <input id="eRating" type="number" min="0" max="10" step="1" value="${g.rating || 0}">
+    <label>Horas jogadas</label>
+    <input id="eHours" type="number" min="0" step="0.5" value="${g.play_time_hours || 0}">
+    <label>Plataforma</label>
+    <input id="ePlat" value="${esc(g.owned_platform || '')}" placeholder="Ex: PS5, PC, Switch">
+    <div class="row" style="margin-top:18px;justify-content:flex-end">
+      <button class="ghost" data-close>Cancelar</button>
+      <button id="eSave">Salvar</button>
+    </div>`, (root) => {
+    root.querySelector('[data-close]').onclick = closeModal;
+    root.querySelector('#eSave').onclick = async () => {
+      try {
+        await api(`/library/${g.rawg_id}`, {
+          method: 'PATCH',
+          body: {
+            status: $('#eStatus').value,
+            rating: Number($('#eRating').value) || 0,
+            play_time_hours: Number($('#eHours').value) || 0,
+            owned_platform: $('#ePlat').value.trim() || null,
+          },
+        });
+        closeModal();
+        toast('Salvo!');
+        render();
+      } catch (err) { toast(err.message); }
+    };
+  });
+}
+
+async function openPrices(title) {
+  openModal(`
+    <h2 style="margin-top:0">Preços</h2>
+    <p class="meta">${esc(title)}</p>
+    <div id="pBody" class="meta">Buscando...</div>
+    <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="ghost" data-close>Fechar</button></div>`,
+    (root) => { root.querySelector('[data-close]').onclick = closeModal; });
+  try {
+    const list = await api(`/prices?title=${encodeURIComponent(title)}`);
+    const body = $('#pBody');
+    if (!body) return;
+    body.innerHTML = list.length
+      ? list.slice(0, 10).map((p) => `
+          <div class="list-item">
+            <span class="wrap">${esc(p.store)}</span>
+            <strong>${money(p.price)}</strong>
+            ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener" style="color:var(--accent2)">abrir</a>` : ''}
+          </div>`).join('')
+      : 'Nenhum preço encontrado.';
+  } catch (err) {
+    if ($('#pBody')) $('#pBody').textContent = err.message;
+  }
+}
+
+
+async function viewSearch(main) {
+  main.innerHTML = `
+    <h1>Buscar jogos</h1>
+    <p class="sub">Pesquise e adicione à sua biblioteca ou à lista de desejos.</p>
+    <form id="sForm" class="row" style="margin-bottom:20px">
+      <input id="sQ" placeholder="Ex: Zelda, Elden Ring..." value="${esc(searchQ)}" style="flex:1;min-width:200px">
+      <button type="submit">${ic('search')}Buscar</button>
+    </form>
+    <div id="sRes"></div>`;
+  $('#sForm').onsubmit = async (e) => {
+    e.preventDefault();
+    searchQ = $('#sQ').value.trim();
+    if (searchQ.length < 2) return toast('Digite ao menos 2 caracteres.');
+    $('#sRes').innerHTML = '<p class="empty">Buscando...</p>';
+    try {
+      searchResults = await api(`/games/search?q=${encodeURIComponent(searchQ)}`);
+      drawSearch();
+    } catch (err) {
+      $('#sRes').innerHTML = `<div class="card empty">${esc(err.message)}</div>`;
+    }
+  };
+  drawSearch();
+}
+
+function drawSearch() {
+  const el = $('#sRes');
+  if (!el) return;
+  el.innerHTML = searchResults.length
+    ? `<div class="grid">${searchResults.map((g) => `
+        <div class="card game">
+          ${coverHtml(g.cover_url, g.title)}
+          <h3>${esc(g.title)}</h3>
+          <div class="meta">${esc((g.platforms || []).slice(0, 3).join(', '))}${g.released ? ` · ${esc(String(g.released).slice(0, 4))}` : ''}</div>
+          <div class="row">
+            <button data-act="add" data-id="${g.rawg_id}" data-status="backlog">${ic('plus')}Tenho</button>
+            <button class="ghost" data-act="add" data-id="${g.rawg_id}" data-status="wishlist">${ic('heart')}Desejo</button>
+          </div>
+        </div>`).join('')}</div>`
+    : '<div class="card empty">Nenhum resultado. Tente outro termo.</div>';
+}
+
+
+async function viewLoans(main) {
+  const [loans, games] = await Promise.all([api('/loans'), api('/library')]);
+  const active = loans.filter((l) => !l.returned_at);
+  const history = loans.filter((l) => l.returned_at);
+  const loanedIds = new Set(active.map((l) => l.rawg_id));
+  loanAvailable = games.filter((g) => g.status !== 'wishlist' && !loanedIds.has(g.rawg_id));
+
+  main.innerHTML = `
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <div><h1>Empréstimos</h1><p class="sub">${active.length} em aberto</p></div>
+      <button data-act="newLoan" ${loanAvailable.length ? '' : 'disabled'}>+ Novo empréstimo</button>
+    </div>
+    <h3>Em aberto</h3>
+    <div class="card">${active.length ? active.map(loanRow).join('') : '<div class="empty">Nenhum jogo emprestado.</div>'}</div>
+    <h3>Histórico</h3>
+    <div class="card">${history.length ? history.map(loanRow).join('') : '<div class="empty">Nenhuma devolução ainda.</div>'}</div>`;
+}
+
+function loanRow(l) {
+  return `
+    <div class="list-item">
+      ${coverHtml(l.cover_url, l.title, 'thumb')}
+      <div class="wrap">
+        <strong>${esc(l.title)}</strong>
+        <div class="meta">Com ${esc(l.borrower_name)} · desde ${esc(l.loan_date)}${l.due_date ? ` · devolver até ${esc(l.due_date)}` : ''}</div>
+      </div>
+      ${l.returned_at
+        ? `<span class="pill">Devolvido em ${esc(l.returned_at)}</span>`
+        : `${l.overdue ? '<span class="pill overdue">Atrasado</span>' : ''}<button data-act="return" data-id="${l.id}">${ic('check')}Devolvido</button>`}
+    </div>`;
+}
+
+function openNewLoan() {
+  openModal(`
+    <h2 style="margin-top:0">Novo empréstimo</h2>
+    <label>Jogo</label>
+    <select id="lGame">${loanAvailable.map((g) => `<option value="${g.rawg_id}">${esc(g.title)}</option>`).join('')}</select>
+    <label>Quem pegou</label>
+    <input id="lName" maxlength="100">
+    <label>Data para devolver (opcional)</label>
+    <input id="lDue" type="date">
+    <div class="row" style="margin-top:18px;justify-content:flex-end">
+      <button class="ghost" data-close>Cancelar</button>
+      <button id="lSave">Registrar</button>
+    </div>`, (root) => {
+    root.querySelector('[data-close]').onclick = closeModal;
+    root.querySelector('#lSave').onclick = async () => {
+      const name = $('#lName').value.trim();
+      if (!name) return toast('Informe quem pegou o jogo.');
+      try {
+        await api('/loans', {
+          method: 'POST',
+          body: { rawg_id: Number($('#lGame').value), borrower_name: name, due_date: $('#lDue').value || null },
+        });
+        closeModal();
+        toast('Empréstimo registrado!');
+        render();
+      } catch (err) { toast(err.message); }
+    };
+  });
+}
+
+
+async function viewStats(main) {
+  const s = await api('/stats');
+  const by = s.by_status || {};
+  const total = Object.values(by).reduce((a, b) => a + b, 0) || 1;
+  main.innerHTML = `
+    <h1>Estatísticas</h1>
+    <p class="sub">Um resumo da sua vida gamer</p>
+    <div class="stats">
+      ${statCard(s.total_games, 'Jogos')}
+      ${statCard(s.total_hours, 'Horas jogadas')}
+      ${statCard(s.average_rating ?? '–', 'Nota média')}
+      ${statCard(s.active_loans, 'Empréstimos ativos')}
+      ${statCard(s.overdue_loans, 'Atrasados', s.overdue_loans > 0)}
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Por status</h3>
+      ${Object.keys(STATUS).map((k) => {
+        const n = by[k] || 0;
+        return `<div style="margin-bottom:14px">
+          <div class="row" style="justify-content:space-between"><span>${STATUS[k]}</span><strong>${n}</strong></div>
+          <div class="bar"><i style="width:${(n / total) * 100}%;background:${STATUS_COLORS[k]}"></i></div>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+
+function statCard(value, label, danger) {
+  return `<div class="card stat"><div class="v" style="${danger ? 'color:var(--danger)' : ''}">${esc(value)}</div><div class="l">${label}</div></div>`;
+}
+
+
+async function viewSocial(main) {
+  const feed = await api('/feed');
+  main.innerHTML = `
+    <h1>Social</h1>
+    <p class="sub">Veja o que as pessoas que você segue estão jogando</p>
+    <div class="card" style="margin-bottom:20px">
+      <h3 style="margin-top:0">Encontrar pessoas</h3>
+      <form id="uForm" class="row">
+        <input id="uQ" placeholder="Nome de usuário" style="flex:1;min-width:200px">
+        <button type="submit">${ic('search')}Buscar</button>
+      </form>
+      <div id="uRes" style="margin-top:12px"></div>
+    </div>
+    <h3>Atividade recente</h3>
+    <div class="card">${feed.length ? feed.map(feedRow).join('') : '<div class="empty">Siga alguém para ver a atividade aqui.</div>'}</div>`;
+
+  $('#uForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const q = $('#uQ').value.trim();
+    if (q.length < 2) return toast('Digite ao menos 2 caracteres.');
+    try {
+      const people = await api(`/users/search?q=${encodeURIComponent(q)}`);
+      $('#uRes').innerHTML = people.length
+        ? people.map((p) => `
+            <div class="list-item">
+              <strong class="wrap">${esc(p.username)}</strong>
+              <button class="ghost" data-act="profile" data-user="${esc(p.username)}">${ic('eye')}Ver perfil</button>
+              <button data-act="${p.is_following ? 'unfollow' : 'follow'}" data-user="${esc(p.username)}">${p.is_following ? ic('user-minus') + 'Deixar de seguir' : ic('user-plus') + 'Seguir'}</button>
+            </div>`).join('')
+        : '<div class="empty">Ninguém encontrado.</div>';
+    } catch (err) { toast(err.message); }
+  };
+}
+
+function feedRow(f) {
+  return `
+    <div class="list-item">
+      ${coverHtml(f.cover_url, f.title, 'thumb')}
+      <div class="wrap">
+        <strong>${esc(f.username)}</strong> · ${esc(STATUS[f.status] || f.status)} · <em>${esc(f.title)}</em>${f.rating ? ` · ★ ${f.rating}` : ''}
+        <div class="meta">${esc(String(f.updated_at || '').slice(0, 10))}</div>
+      </div>
+    </div>`;
+}
+
+async function openProfile(username) {
+  openModal(`
+    <div id="pfBody" class="empty">Carregando...</div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="ghost" data-close>Fechar</button></div>`,
+    (root) => { root.querySelector('[data-close]').onclick = closeModal; });
+  try {
+    const p = await api(`/users/${encodeURIComponent(username)}`);
+    const body = $('#pfBody');
+    if (!body) return;
+    body.innerHTML = `
+      <h2 style="margin:0">${esc(p.username)}</h2>
+      <p class="meta">${p.followers} seguidores · ${p.following} seguindo</p>
+      ${p.is_me ? '' : `<div class="row" style="margin:14px 0">
+        <button data-act="${p.is_following ? 'unfollow' : 'follow'}" data-user="${esc(p.username)}">${p.is_following ? ic('user-minus') + 'Deixar de seguir' : ic('user-plus') + 'Seguir'}</button>
+        <button class="ghost" data-act="compare" data-user="${esc(p.username)}">${ic('compare')}Comparar bibliotecas</button>
+      </div>`}
+      <div class="stats" style="grid-template-columns:repeat(3,1fr);margin:14px 0">
+        ${statCard(p.total_games, 'Jogos')}${statCard(p.total_hours, 'Horas')}${statCard(p.average_rating ?? '–', 'Nota média')}
+      </div>
+      <h3>Melhores notas</h3>
+      ${p.top_rated.length
+        ? p.top_rated.map((g) => `<div class="list-item"><span class="wrap">${esc(g.title)}</span><span class="pill">★ ${g.rating}</span></div>`).join('')
+        : '<p class="meta">Sem notas ainda.</p>'}`;
+  } catch (err) {
+    if ($('#pfBody')) $('#pfBody').textContent = err.message;
+  }
+}
+
+async function openCompare(username) {
+  openModal(`
+    <h2 style="margin-top:0">Comparar com ${esc(username)}</h2>
+    <div id="cBody" class="empty">Carregando...</div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="ghost" data-close>Fechar</button></div>`,
+    (root) => { root.querySelector('[data-close]').onclick = closeModal; });
+  try {
+    const c = await api(`/compare/${encodeURIComponent(username)}`);
+    const body = $('#cBody');
+    if (!body) return;
+    body.innerHTML = `
+      <p class="meta">${c.common_count} jogo(s) em comum · ${c.their_total} na biblioteca de ${esc(username)}</p>
+      <h3>Em comum</h3>
+      ${c.common.length
+        ? c.common.map((g) => `<div class="list-item"><span class="wrap">${esc(g.title)}</span><span class="meta">Você: ${g.my_rating || '–'} · ${esc(username)}: ${g.their_rating || '–'}</span></div>`).join('')
+        : '<p class="meta">Nenhum jogo em comum.</p>'}
+      <h3>Só ${esc(username)} tem</h3>
+      ${c.only_theirs.length
+        ? c.only_theirs.map((g) => `<div class="list-item"><span class="wrap">${esc(g.title)}</span><span class="meta">${esc(STATUS[g.status] || '')}</span></div>`).join('')
+        : '<p class="meta">Nada de diferente.</p>'}`;
+  } catch (err) {
+    if ($('#cBody')) $('#cBody').textContent = err.message;
+  }
+}
+
+function refreshSocial(username) {
+  if ($('#pfBody')) openProfile(username);
+  if (currentRoute() === 'social') render();
+}
+
+
+async function viewProfile(main) {
+  const me = await api('/auth/me');
+  main.innerHTML = `
+    <h1>Meu perfil</h1>
+    <p class="sub">Dados da sua conta</p>
+    <div class="card" style="max-width:520px">
+      <div class="list-item"><span class="meta" style="width:90px">Usuário</span><strong>${esc(me.username)}</strong></div>
+      <div class="list-item"><span class="meta" style="width:90px">E-mail</span><span>${esc(me.email)}</span></div>
+      <div class="list-item"><span class="meta" style="width:90px">Desde</span><span>${esc(String(me.created_at || '').slice(0, 10))}</span></div>
+      <p class="meta" style="margin:0 0 14px">Modo 100% local: seus dados ficam salvos neste navegador. Exporte um backup para não perdê-los ao limpar os dados do navegador.</p>
+      <div class="row" style="margin-top:16px;justify-content:space-between">
+        <button class="ghost" data-act="backup">${ic('inbox')}Exportar backup</button>
+        <button class="danger" data-act="logout">${ic('logout')}Sair</button>
+      </div>
+    </div>`;
+}
+
+
+
+function exportBackup() {
+  try {
+    const payload = { app: 'SavePoint', version: 1, exportedAt: new Date().toISOString(), data: dbRead() };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `savepoint-backup-${new Date().toISOString().slice(0,10)}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('Backup exportado com sucesso.');
+  } catch (err) { toast('Não foi possível exportar o backup.'); }
+}
+
+document.addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-act]');
+  if (!t) return;
+  const act = t.dataset.act;
+  if (act === 'add' || act === 'markOwned') floatText(e.clientX, e.clientY, '+10 XP');
+  if (act === 'return') floatText(e.clientX, e.clientY, '+5 XP');
+  const id = t.dataset.id;
+  const user = t.dataset.user;
+  try {
+    switch (act) {
+      case 'edit': openEdit(libCache.find((g) => g.rawg_id === Number(id))); break;
+      case 'remove':
+        askConfirm('Remover jogo', 'Este jogo sai da sua biblioteca. Você pode adicioná-lo de novo depois.', async () => {
+          await api(`/library/${id}`, { method: 'DELETE' });
+          toast('Jogo removido.');
+          render();
+        }, 'Remover');
+        break;
+      case 'markOwned':
+        await api(`/library/${id}`, { method: 'PATCH', body: { status: 'backlog' } });
+        toast('Movido para "Tenho".');
+        render();
+        break;
+      case 'prices': openPrices(t.dataset.title); break;
+      case 'add':
+        await api('/library', { method: 'POST', body: { rawg_id: Number(id), status: t.dataset.status } });
+        toast(t.dataset.status === 'wishlist' ? 'Adicionado aos desejos!' : 'Adicionado à biblioteca!');
+        break;
+      case 'return':
+        await api(`/loans/${id}/return`, { method: 'POST' });
+        toast('Devolução registrada.');
+        render();
+        break;
+      case 'newLoan': openNewLoan(); break;
+      case 'follow':
+        await api(`/follow/${encodeURIComponent(user)}`, { method: 'POST' });
+        toast(`Você está seguindo ${user}.`);
+        refreshSocial(user);
+        break;
+      case 'unfollow':
+        await api(`/follow/${encodeURIComponent(user)}`, { method: 'DELETE' });
+        toast(`Você deixou de seguir ${user}.`);
+        refreshSocial(user);
+        break;
+      case 'profile': openProfile(user); break;
+      case 'compare': openCompare(user); break;
+      case 'backup': exportBackup(); break;
+      case 'server': toast('Esta versão funciona somente no navegador.'); break;
+      case 'logout': logout(false); break;
+    }
+  } catch (err) {
+    toast(err.message);
+  }
+});
+
+
+
+(function setupAmbient() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.body.insertAdjacentHTML('afterbegin',
+    '<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="glow" id="glow" aria-hidden="true"></div>');
+  const glow = document.getElementById('glow');
+  let tx = -999, ty = -999, x = -999, y = -999;
+  addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+  (function loop() {
+    x += (tx - x) * 0.12;
+    y += (ty - y) * 0.12;
+    glow.style.transform = `translate(${x}px, ${y}px)`;
+    requestAnimationFrame(loop);
+  })();
+  document.addEventListener('pointermove', (e) => {
+    const c = e.target.closest && e.target.closest('.panel.game');
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    c.style.transform = `perspective(900px) rotateX(${-py * 8}deg) rotateY(${px * 10}deg) translateY(-3px)`;
+  });
+  document.addEventListener('pointerout', (e) => {
+    const c = e.target.closest && e.target.closest('.panel.game');
+    if (c && !c.contains(e.relatedTarget)) c.style.transform = '';
+  });
+})();
+
+function countUp(root) {
+  root.querySelectorAll('[data-count]').forEach((el) => {
+    const raw = String(el.dataset.count);
+    const target = parseFloat(raw);
+    if (isNaN(target)) return;
+    const dec = (raw.split('.')[1] || '').length;
+    const t0 = performance.now();
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / 900);
+      const e = 1 - Math.pow(1 - k, 3);
+      el.textContent = (target * e).toFixed(dec);
+      if (k < 1) requestAnimationFrame(tick);
+      else el.textContent = raw;
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+
+const MICRO = [
+  'ERROR 404: loot não encontrado nesta área',
+  'nenhum save aqui. Este é um save point vazio',
+  'inventário vazio, como o início de um Zelda',
+  'stack trace vazio. Que sorte.',
+  'hint: nem toda sala tem chave',
+  'lembrete: salve antes do boss',
+  'press start para continuar',
+  'modo single-player ativado',
+  'speedrun dica: comece pela busca',
+  '+1 UP? Não, só +0 XP por enquanto',
+  'side quest disponível: adicione um jogo',
+  'achievement pendente: primeiro save',
+  'rodando sem dependências externas. Dá pra ver tudo',
+  'fim da fila. Próximo nível: carregar mais',
+];
+const pickMicro = () => MICRO[Math.floor(Math.random() * MICRO.length)];
+
+
+function skeletonFor(route) {
+  const block = (h) => `<div class="skel" style="height:${h}px"></div>`;
+  if (route === 'home') return `<div class="skel hero-skel"></div><div class="kpis">${block(92).repeat(6)}</div><div class="two">${block(220)}${block(220)}</div>`;
+  if (route === 'library' || route === 'search') return `<div class="grid">${block(260).repeat(6)}</div>`;
+  return `<div class="two">${block(220)}${block(220)}</div>${block(160)}`;
+}
+function askConfirm(title, text, onYes, yesLabel = 'Confirmar') {
+  openModal(`
+    <h2>${esc(title)}</h2>
+    <p class="meta" style="font-size:15px;margin:6px 0 0">${esc(text)}</p>
+    <div class="row" style="margin-top:22px;justify-content:flex-end">
+      <button class="ghost" data-close>Cancelar</button>
+      <button class="danger" id="cYes">${esc(yesLabel)}</button>
+    </div>`, (root) => {
+    root.querySelector('[data-close]').onclick = closeModal;
+    root.querySelector('#cYes').onclick = async () => {
+      closeModal();
+      try { await onYes(); } catch (err) { toast(err.message); }
+    };
+  });
+}
+
+function afterRender(root) {
+  root.querySelectorAll('.empty').forEach((el) => {
+    if (!el.querySelector('.ic')) el.insertAdjacentHTML('afterbegin', ic('inbox', 28));
+    if (!el.querySelector('.micro')) el.insertAdjacentHTML('beforeend', `<small class="micro">${pickMicro()}</small>`);
+  });
+  if (!root.querySelector('.page-micro')) root.insertAdjacentHTML('beforeend', `<p class="micro page-micro">${pickMicro()}</p>`);
+  const hero = root.querySelector('.hero');
+  if (hero) hero.insertAdjacentHTML('afterend', `<p class="tip">${TIPS[Math.floor(Math.random() * TIPS.length)]}</p>`);
+  root.querySelectorAll('.kpi,.panel,.mini,.badge,.mrow,.game').forEach((el, i) => {
+    el.style.animation = 'rise .6s cubic-bezier(.16,1,.3,1) both';
+    el.style.animationDelay = `${Math.min(i, 14) * 45}ms`;
+  });
+  countUp(root);
+}
+
+function floatText(x, y, text) {
+  const d = document.createElement('div');
+  d.className = 'float';
+  d.textContent = text;
+  d.style.left = x + 'px';
+  d.style.top = y + 'px';
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 950);
+}
+
+
+
+const TIPS = [
+  'Dica: pressione / para abrir a paleta de comandos',
+  'Dica: as teclas 1 a 7 trocam de tela',
+  'Dica: cada hora jogada vale 2 XP',
+  'Dica: zerar um jogo vale 25 XP, platinar vale 50',
+  'Dica: teste o código Konami na tela inicial',
+];
+const ROUTE_ICON = { home: 'home', library: 'book', search: 'search', loans: 'swap', stats: 'stats', social: 'users', profile: 'user' };
+const NAV_ITEMS = [
+  ['Painel', 'home'], ['Biblioteca', 'library'], ['Buscar jogos', 'search'],
+  ['Empréstimos', 'loans'], ['Estatísticas', 'stats'], ['Social', 'social'], ['Perfil', 'profile'],
+];
+
+function openPalette() {
+  if (document.getElementById('palette') || !state.token) return;
+  const el = document.createElement('div');
+  el.id = 'palette';
+  el.className = 'palette';
+  el.innerHTML = `
+    <div class="pal-box">
+      <input id="palQ" placeholder="> digite um comando..." autocomplete="off">
+      <ul id="palList"></ul>
+      <div class="pal-foot">↑ ↓ navegar · enter abrir · esc fechar</div>
+    </div>`;
+  document.body.appendChild(el);
+  let idx = 0;
+  const items = () => NAV_ITEMS.filter(([n]) => n.toLowerCase().includes($('#palQ').value.trim().toLowerCase()));
+  const draw = () => {
+    const list = items();
+    idx = Math.min(idx, Math.max(0, list.length - 1));
+    $('#palList').innerHTML = list.length
+      ? list.map(([n, r], i) => `<li class="${i === idx ? 'on' : ''}" data-r="${r}"><span>${ic(ROUTE_ICON[r])}${esc(n)}</span><code>#${r}</code></li>`).join('')
+      : '<li class="none">nada encontrado</li>';
+  };
+  const go = (r) => { closePalette(); location.hash = '#' + r; };
+  $('#palQ').oninput = () => { idx = 0; draw(); };
+  $('#palQ').onkeydown = (e) => {
+    const list = items();
+    if (e.key === 'ArrowDown' && list.length) { idx = (idx + 1) % list.length; draw(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp' && list.length) { idx = (idx - 1 + list.length) % list.length; draw(); e.preventDefault(); }
+    else if (e.key === 'Enter' && list[idx]) go(list[idx][1]);
+    else if (e.key === 'Escape') closePalette();
+  };
+  el.addEventListener('click', (e) => {
+    if (e.target === el) return closePalette();
+    const li = e.target.closest('li[data-r]');
+    if (li) go(li.dataset.r);
+  });
+  draw();
+  $('#palQ').focus();
+}
+function closePalette() {
+  const el = document.getElementById('palette');
+  if (el) el.remove();
+}
+
+const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+let konamiPos = 0;
+function cheat() {
+  document.body.classList.add('cheat');
+  toast('CHEAT ACTIVATED · modo deus por 3s');
+  setTimeout(() => document.body.classList.remove('cheat'), 3000);
+}
+document.addEventListener('keydown', (e) => {
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  konamiPos = k === KONAMI[konamiPos] ? konamiPos + 1 : (k === KONAMI[0] ? 1 : 0);
+  if (konamiPos === KONAMI.length) { konamiPos = 0; cheat(); }
+
+  const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+  const modalOpen = !!$('#modal-root').innerHTML.trim();
+  if ((e.ctrlKey && k === 'k') || (k === '/' && !typing)) {
+    e.preventDefault();
+    return openPalette();
+  }
+  if (!typing && !modalOpen && k === 't' && !e.ctrlKey) return cycleTheme();
+  if (!typing && !modalOpen && state.token && /^[1-7]$/.test(k)) {
+    location.hash = '#' + ROUTES[Number(k) - 1];
+  }
+});
+
+function boot() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('gl_boot')) return;
+  sessionStorage.setItem('gl_boot', '1');
+  const lines = [
+    'SAVEPOINT BIOS v1.0',
+    'memória ........................ OK',
+    'carregando biblioteca .......... OK',
+    'sincronizando amigos ........... OK',
+    'bem-vindo, jogador_',
+  ];
+  const el = document.createElement('div');
+  el.className = 'boot';
+  document.body.appendChild(el);
+  let i = 0;
+  const next = () => {
+    if (i >= lines.length) {
+      setTimeout(() => el.classList.add('out'), 350);
+      setTimeout(() => el.remove(), 900);
+      return;
+    }
+    el.insertAdjacentHTML('beforeend', `<div>${esc(lines[i++])}</div>`);
+    setTimeout(next, 260);
+  };
+  next();
+}
+boot();
+console.log('%c SAVEPOINT ', 'background:#7c5cff;color:#fff;padding:3px 8px;border-radius:4px',
+  'v1.0 · tente o código Konami na tela inicial');
+
+
+
+const ACCENTS = [
+  { id: 'roxo', name: 'Roxo', sw: '#7c5cff' },
+  { id: 'rosa', name: 'Rosa', sw: '#ff4fa3' },
+  { id: 'azul', name: 'Azul', sw: '#3b8cff' },
+];
+function getPref() {
+  let accent = localStorage.getItem('gl_accent');
+  let mode = localStorage.getItem('gl_mode');
+  const old = localStorage.getItem('gl_theme');
+  if (!accent && old) {
+    accent = old === 'rosa' ? 'rosa' : old === 'azul' ? 'azul' : 'roxo';
+    mode = old === 'claro' ? 'claro' : 'escuro';
+  }
+  return {
+    accent: ACCENTS.some((a) => a.id === accent) ? accent : 'roxo',
+    mode: mode === 'claro' ? 'claro' : 'escuro',
+  };
+}
+function applyTheme(accent, mode) {
+  const r = document.documentElement;
+  r.dataset.accent = accent;
+  r.dataset.mode = mode;
+  localStorage.setItem('gl_accent', accent);
+  localStorage.setItem('gl_mode', mode);
+  localStorage.removeItem('gl_theme');
+  syncThemeMenu();
+}
+function syncThemeMenu() {
+  const r = document.documentElement;
+  document.querySelectorAll('#themeMenu [data-accent]').forEach((b) => b.classList.toggle('on', b.dataset.accent === r.dataset.accent));
+  document.querySelectorAll('#themeMenu [data-mode]').forEach((b) => b.classList.toggle('on', b.dataset.mode === r.dataset.mode));
+}
+function setupTheme() {
+  document.body.insertAdjacentHTML('beforeend', `
+    <div class="theme-wrap fixed">
+      <button class="theme-btn" id="themeBtn" type="button" title="Tema (T alterna claro e escuro)">${ic('palette')}Tema</button>
+      <div class="theme-menu hidden" id="themeMenu">
+        <p class="tm-label">Cor</p>
+        <div class="tm-row">
+          ${ACCENTS.map((a) => `<button type="button" data-accent="${a.id}"><span class="sw" style="background:${a.sw}"></span>${a.name}</button>`).join('')}
+        </div>
+        <p class="tm-label">Modo</p>
+        <div class="tm-row">
+          <button type="button" data-mode="escuro">${ic('moon')}Escuro</button>
+          <button type="button" data-mode="claro">${ic('sun')}Claro</button>
+        </div>
+      </div>
+    </div>`);
+  $('#themeBtn').onclick = (e) => { e.stopPropagation(); $('#themeMenu').classList.toggle('hidden'); };
+  $('#themeMenu').onclick = (e) => {
+    const r = document.documentElement;
+    const a = e.target.closest('[data-accent]');
+    const m = e.target.closest('[data-mode]');
+    if (a) applyTheme(a.dataset.accent, r.dataset.mode);
+    if (m) applyTheme(r.dataset.accent, m.dataset.mode);
+  };
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.theme-wrap')) $('#themeMenu').classList.add('hidden');
+  });
+  const p = getPref();
+  applyTheme(p.accent, p.mode);
+}
+function cycleTheme() {
+  const r = document.documentElement;
+  applyTheme(r.dataset.accent || 'roxo', r.dataset.mode === 'claro' ? 'escuro' : 'claro');
+}
+
+setupTheme();
+// Inicialização local: nenhuma chamada de rede ou servidor é necessária.
+state.demo = true;
+localStorage.setItem('gl_demo_mode', '1');
+render();
+</script>
+</body>
+</html>
